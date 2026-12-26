@@ -1,0 +1,43 @@
+.entry label {
+  font-size: 15px;
+  color: var(--soft);
+}
+
+.entry input {
+  display: block;
+  width: 100%;
+  padding: 2px 0 8px;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--ink);
+  border-radius: 0;
+  font-family: var(--font-display), "Noto Naskh Arabic", serif;
+  font-size: clamp(38px, 4vw, 60px);
+  line-height: 1.2;
+}
+
+.entry input::placeholder {
+  color: #a9afb3;
+  opacity: 1;
+}
+
+.entry input:focus {
+  outline: none;
+  border-bottom-color: var(--gold);
+  box-shadow: 0 1px 0 var(--gold);
+}
+
+.entry input[aria-invalid] {
+  border-bottom-color: #a3331f;
+  box-shadow: 0 1px 0 #a3331f;
+}
+
+.entry p:not(:empty) {
+  margin-top: 8px;
+  color: #a3331f;
+  font-size: 16px;
+}
+
+.entry .full:not(:empty) {
+  color: var(--soft);
+}

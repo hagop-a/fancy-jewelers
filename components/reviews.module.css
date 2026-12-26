@@ -1,0 +1,102 @@
+.reviews {
+  grid-column: 1 / -1;
+  margin-top: clamp(64px, 8vw, 120px);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 32px;
+}
+
+.head a {
+  padding-block: 9px;
+}
+
+.topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 26px;
+  margin-top: clamp(16px, 1.6vw, 24px);
+  padding-block: 8px;
+  border-block: 1px solid var(--line);
+}
+
+.topics button {
+  --rule: 2px;
+  min-height: 46px;
+  color: var(--soft);
+  transition: color 0.25s;
+}
+
+.topics button::after {
+  background: var(--gold);
+}
+
+.topics button[aria-selected="true"] {
+  color: var(--ink);
+}
+
+@media (hover: hover) {
+  .topics button:hover {
+    color: var(--ink);
+  }
+}
+
+.stage {
+  display: grid;
+  margin-top: clamp(32px, 4vw, 60px);
+}
+
+.stage > div {
+  grid-area: 1 / 1;
+  visibility: hidden;
+}
+
+.stage figure {
+  margin: 0;
+}
+
+.stage > .shown {
+  visibility: visible;
+}
+
+.stage blockquote {
+  margin: 0;
+  max-width: 22em;
+  font-family: var(--font-display), serif;
+  font-size: clamp(28px, 3.5vw, 54px);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.stage figcaption {
+  margin-top: 16px;
+  color: var(--soft);
+}
+
+/* The quote comes in word by word. */
+@media (prefers-reduced-motion: no-preference) {
+  .shown blockquote span {
+    position: relative;
+    animation: word 0.5s var(--ease) both;
+    animation-delay: calc(var(--w) * 22ms);
+  }
+
+  .shown figcaption {
+    animation: word 0.6s 0.3s var(--ease) both;
+  }
+}
+
+@keyframes word {
+  from {
+    opacity: 0;
+    top: 0.3em;
+  }
+  to {
+    opacity: 1;
+    top: 0;
+  }
+}

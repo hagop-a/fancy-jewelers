@@ -1,0 +1,54 @@
+.segments legend {
+  font-size: 15px;
+  color: var(--soft);
+  margin-bottom: 10px;
+}
+
+.segments > div {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.segments label {
+  position: relative;
+  cursor: pointer;
+}
+
+.segments input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.segments span {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 8px 18px;
+  font-size: 16px;
+  background: #e4e7e8;
+  clip-path: polygon(7px 0, calc(100% - 7px) 0, 100% 7px, 100% calc(100% - 7px), calc(100% - 7px) 100%, 7px 100%, 0 calc(100% - 7px), 0 7px);
+  transition: background 0.25s, color 0.25s;
+}
+
+.segments input:checked + span {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.segments input:focus-visible + span {
+  background: #c5cbce;
+}
+
+.segments input:checked:focus-visible + span {
+  background: #4a4f53;
+}
+
+@media (hover: hover) {
+  .segments input:not(:checked):hover + span {
+    background: #d6dadc;
+  }
+}

@@ -1,0 +1,79 @@
+.footer {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1.2fr 1.2fr;
+  gap: 48px 32px;
+  padding: clamp(56px, 7vw, 104px) var(--gutter) 56px;
+  border-top: 1px solid var(--line);
+  font-size: 16px;
+}
+
+.lead p {
+  margin-top: 20px;
+  font-family: var(--font-display), serif;
+  font-size: 22px;
+}
+
+.motion {
+  min-height: 44px;
+  margin-top: 14px;
+  color: var(--soft);
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 0.22em;
+  transition: color 0.25s, text-decoration-color 0.25s;
+}
+
+@media (hover: hover) {
+  .motion:hover {
+    color: var(--ink);
+    text-decoration-color: currentColor;
+  }
+}
+
+.footer h2 {
+  font-family: var(--font-text), sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.5;
+  margin-bottom: 8px;
+}
+
+.footer nav,
+.footer address {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-style: normal;
+}
+
+.footer nav a,
+.footer address a {
+  color: var(--soft);
+  text-decoration: none;
+  padding-block: 5px;
+}
+
+@media (hover: hover) {
+  .footer nav a:hover,
+  .footer address a:hover {
+    color: var(--ink);
+    text-decoration: underline;
+  }
+}
+
+@media (max-width: 860px) {
+  .footer {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .lead,
+  .footer address {
+    grid-column: 1 / -1;
+  }
+
+  .footer nav a,
+  .footer address a {
+    padding-block: 10px;
+  }
+}

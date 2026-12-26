@@ -1,0 +1,73 @@
+/*
+ * No weight of its own, so the page that uses it can place it however it likes.
+ * Stylesheets load in a different order in production than in development.
+ */
+:where(.viewer) {
+  position: relative;
+  overflow: hidden;
+}
+
+.picture,
+.live {
+  position: absolute;
+  inset: 0;
+}
+
+/* Where there is no 3D and no picture to stand in for it. */
+.words {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 16px;
+  padding: 24px;
+  text-align: center;
+}
+
+.words p:first-child {
+  max-width: 15em;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(24px, 2.6vw, 40px);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.words p:last-child {
+  max-width: 24em;
+  color: var(--soft);
+  text-wrap: balance;
+}
+
+.picture img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.live {
+  cursor: grab;
+  touch-action: pan-y;
+  opacity: 0;
+  transition: opacity 0.5s var(--ease);
+  user-select: none;
+}
+
+.live:active {
+  cursor: grabbing;
+}
+
+.live[data-ready] {
+  opacity: 1;
+}
+
+.live canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.viewer:has(.live[data-ready]) .picture {
+  opacity: 0;
+  transition: opacity 0.5s var(--ease) 0.15s;
+}

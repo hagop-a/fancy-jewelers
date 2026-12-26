@@ -1,0 +1,47 @@
+.ask {
+  margin-top: 40px;
+  padding-top: 34px;
+  border-top: 1px solid var(--line);
+}
+
+.ask > h2,
+.ask > h3 {
+  font-size: clamp(24px, 2.1vw, 32px);
+  line-height: 1.16;
+}
+
+.ask > p {
+  margin-top: 10px;
+  max-width: 30em;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.form {
+  display: grid;
+  gap: 22px;
+  margin-top: 26px;
+  max-width: 460px;
+}
+
+.form .actions {
+  margin-top: 4px;
+}
+
+.again {
+  min-height: 44px;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+
+.fine {
+  color: var(--soft);
+  font-size: 16px;
+}

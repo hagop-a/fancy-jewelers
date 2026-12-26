@@ -1,0 +1,41 @@
+.mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  font-family: var(--font-display), serif;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.mark svg {
+  width: 30px;
+  height: auto;
+  color: var(--gold);
+}
+
+.words {
+  display: grid;
+  gap: 4px;
+}
+
+.fancy {
+  font-size: 23px;
+  letter-spacing: 0.1em;
+}
+
+.jewelers {
+  font-size: 9.5px;
+  letter-spacing: 0.43em;
+}
+
+.large svg {
+  width: 52px;
+}
+
+.large .fancy {
+  font-size: 40px;
+}
+
+.large .jewelers {
+  font-size: 16px;
+}

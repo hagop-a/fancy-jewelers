@@ -1,0 +1,64 @@
+.done {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 56px clamp(32px, 6vw, 112px);
+  align-items: start;
+  min-height: 82svh;
+  padding-top: calc(var(--header) + clamp(40px, 6vw, 96px));
+  padding-bottom: var(--section);
+}
+
+.lead {
+  display: grid;
+  justify-items: start;
+  gap: 18px;
+}
+
+.lead h1 {
+  font-size: clamp(40px, 5.4vw, 84px);
+  overflow-wrap: anywhere;
+}
+
+.lead p {
+  font-size: 19px;
+  max-width: 30em;
+}
+
+.lead .soft {
+  color: var(--soft);
+}
+
+.soft strong {
+  color: var(--ink);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+/* A stone is cut, line by line, to finish off. */
+.stone {
+  color: var(--gold);
+  stroke-dasharray: 1;
+  animation: cut 1.6s var(--ease) both;
+}
+
+@keyframes cut {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (max-width: 860px) {
+  .done {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,72 @@
+.way {
+  display: grid;
+  grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+  gap: 28px clamp(24px, 4vw, 52px);
+  margin-top: clamp(20px, 2.6vw, 32px);
+}
+
+.code {
+  align-self: start;
+  aspect-ratio: 1;
+  background: #fff;
+}
+
+.code svg {
+  width: 100%;
+  height: 100%;
+  animation: show 0.4s var(--ease);
+}
+
+@keyframes show {
+  from {
+    opacity: 0;
+  }
+}
+
+.words {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+}
+
+.words strong {
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.words blockquote {
+  max-height: 9.4em;
+  margin: 0;
+  padding: 14px 16px;
+  overflow: auto;
+  background: var(--tile);
+  font-size: 16px;
+  line-height: 1.5;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.actions > * {
+  flex: 1 1 auto;
+}
+
+.fine:empty {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .way {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .code {
+    width: min(100%, 260px);
+  }
+}

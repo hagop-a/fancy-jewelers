@@ -1,0 +1,63 @@
+.dialog {
+  width: min(100% - 24px, 820px);
+  max-width: none;
+  max-height: calc(100dvh - 24px);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: var(--paper);
+  color: var(--ink);
+  overscroll-behavior: contain;
+  clip-path: polygon(20px 0, calc(100% - 20px) 0, 100% 20px, 100% calc(100% - 20px), calc(100% - 20px) 100%, 20px 100%, 0 calc(100% - 20px), 0 20px);
+}
+
+.dialog::backdrop {
+  background: rgb(22 24 26 / 0.5);
+}
+
+.dialog[open] {
+  animation: open 0.38s var(--ease);
+}
+
+.dialog[open]::backdrop {
+  animation: dim 0.38s var(--ease);
+}
+
+@keyframes open {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+@keyframes dim {
+  from {
+    opacity: 0;
+  }
+}
+
+.sheet {
+  padding: clamp(18px, 3.4vw, 40px) clamp(20px, 4vw, 48px) clamp(26px, 4vw, 48px);
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.top h2 {
+  padding-top: 6px;
+  font-size: clamp(28px, 3vw, 40px);
+  line-height: 1.12;
+}
+
+.top button {
+  flex: none;
+  min-width: 44px;
+  min-height: 44px;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 0.22em;
+}

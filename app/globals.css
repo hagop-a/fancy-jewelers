@@ -1,0 +1,364 @@
+/* In a layer, so a component's own styles always win over these, whatever order the files load in. */
+@layer base {
+  :root {
+    --paper: #f5f6f6;
+    --tile: #ebeded;
+    --ink: #16181a;
+    --soft: #5a6064;
+    --line: #d5d9da;
+    --gold: #876220;
+
+    --gutter: clamp(20px, 5vw, 80px);
+    --section: clamp(96px, 13vw, 200px);
+    --header: 72px;
+    --ease: cubic-bezier(0.22, 0.8, 0.24, 1);
+
+    color-scheme: light;
+  }
+
+  @media (max-width: 760px) {
+    :root {
+      --header: 60px;
+    }
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  * {
+    margin: 0;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: calc(var(--header) + 16px);
+  }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-text), system-ui, sans-serif;
+    font-size: 17px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display), Georgia, serif;
+    font-weight: 400;
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  h2 {
+    font-size: clamp(36px, 4.8vw, 72px);
+  }
+
+  h3 {
+    font-size: clamp(24px, 2.1vw, 32px);
+    line-height: 1.16;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a {
+    color: inherit;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+
+  button {
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+  }
+
+  ul,
+  ol {
+    list-style: none;
+    padding: 0;
+  }
+
+  fieldset {
+    border: 0;
+    padding: 0;
+    min-width: 0;
+  }
+
+  legend {
+    padding: 0;
+  }
+
+  img,
+  svg {
+    display: block;
+    max-width: 100%;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: #f0dcae;
+  }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .wrap {
+    padding-inline: var(--gutter);
+    max-width: 1680px;
+    margin-inline: auto;
+  }
+
+  /* Buttons are cut like an emerald: straight sides, clipped corners. */
+  .button {
+    --fill: var(--ink);
+    --cut: 9px;
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 52px;
+    padding: 12px 28px;
+    color: var(--paper);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    transition: color 0.3s var(--ease);
+  }
+
+  .button::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--fill);
+    clip-path: polygon(
+      var(--cut) 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% calc(100% - var(--cut)),
+      calc(100% - var(--cut)) 100%, var(--cut) 100%, 0 calc(100% - var(--cut)), 0 var(--cut)
+    );
+    transition: background 0.3s var(--ease), clip-path 0.3s var(--ease);
+  }
+
+  /* Pressing one takes a little more off each corner. */
+  .button:not(:disabled):active {
+    --cut: 17px;
+  }
+
+  .button:not(:disabled):active::before {
+    transition-duration: 0.09s;
+  }
+
+  .button:disabled {
+    cursor: not-allowed;
+    --fill: #8b9094;
+  }
+
+  @media (hover: hover) {
+    .button:not(:disabled):hover:not(:active) {
+      --cut: 13px;
+    }
+
+    .button:not(:disabled):hover {
+      --fill: #3a3e42;
+    }
+  }
+
+  .button.quiet {
+    color: var(--ink);
+    --fill: #dfe2e3;
+  }
+
+  @media (hover: hover) {
+    .button.quiet:not(:disabled):hover {
+      --fill: #d0d4d6;
+    }
+  }
+
+  /* A tile the shape of an emerald cut, for the last place in a grid of pieces. */
+  .facet-tile {
+    --cut: 13%;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    padding: 12%;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: var(--font-display), serif;
+    font-size: clamp(22px, 2vw, 32px);
+    line-height: 1.15;
+    text-align: center;
+    text-decoration: none;
+    clip-path: polygon(
+      var(--cut) 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% calc(100% - var(--cut)),
+      calc(100% - var(--cut)) 100%, var(--cut) 100%, 0 calc(100% - var(--cut)), 0 var(--cut)
+    );
+    transition: background 0.3s, clip-path 0.6s var(--ease);
+  }
+
+  .facet-tile span {
+    max-width: 5.6em;
+  }
+
+  @media (hover: hover) {
+    .facet-tile:hover {
+      --cut: 20%;
+      background: #34383c;
+    }
+  }
+
+  .link {
+    text-decoration-color: var(--line);
+    transition: text-decoration-color 0.3s;
+  }
+
+  @media (hover: hover) {
+    .link:hover {
+      text-decoration-color: currentColor;
+    }
+  }
+
+  /* An underline that draws itself from the left under the current one of a row of choices. */
+  .rule {
+    position: relative;
+    text-decoration: none;
+  }
+
+  .rule::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 calc(50% - 0.86em);
+    height: var(--rule, 1px);
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s var(--ease);
+    pointer-events: none;
+  }
+
+  .rule:is([aria-current], [aria-pressed="true"], [aria-selected="true"])::after {
+    transform: none;
+  }
+
+  @media (hover: hover) {
+    a.rule:hover::after {
+      transform: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  /* The same, for a visitor who turned the animations off at the bottom of the page. See lib/motion.ts. */
+  :root[data-motion="off"] {
+    scroll-behavior: auto;
+  }
+
+  :root[data-motion="off"] *,
+  :root[data-motion="off"] *::before,
+  :root[data-motion="off"] *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  :root[data-motion="off"]::view-transition-group(*),
+  :root[data-motion="off"]::view-transition-old(*),
+  :root[data-motion="off"]::view-transition-new(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+
+  /* Clicks go through to the page while something is moving over it. */
+  ::view-transition {
+    pointer-events: none;
+  }
+
+  /* The header stays on top, and stays put. */
+  ::view-transition-group(site-header) {
+    z-index: 1;
+  }
+
+  /* In the shop, pieces that stay glide to their new places while the others come and go. */
+  ::view-transition-group(.shuffle) {
+    animation-duration: 0.6s;
+    animation-timing-function: var(--ease);
+  }
+
+  ::view-transition-new(.arrive) {
+    animation: 0.5s var(--ease) 0.12s both settle;
+  }
+
+  ::view-transition-old(.leave) {
+    animation: 0.2s ease-in both settle reverse;
+  }
+
+  @keyframes settle {
+    from {
+      opacity: 0;
+      scale: 0.94;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+      animation-duration: 0s !important;
+      animation-delay: 0s !important;
+    }
+  }
+
+  /* A piece grows from its tile in the shop into its own page. */
+  ::view-transition-group(.piece) {
+    animation-duration: 0.6s;
+    animation-timing-function: var(--ease);
+  }
+
+  ::view-transition-old(.piece),
+  ::view-transition-new(.piece) {
+    height: 100%;
+    object-fit: cover;
+  }
+}

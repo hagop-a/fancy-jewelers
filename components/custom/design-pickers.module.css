@@ -1,0 +1,168 @@
+.picker legend {
+  font-size: 15px;
+  color: var(--soft);
+  margin-bottom: 8px;
+}
+
+.picker legend strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.shapes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(52px, 1fr));
+  gap: 6px;
+  max-width: 500px;
+}
+
+.shape {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 52px;
+  color: #3c4246;
+  background: #e4e7e8;
+  cursor: pointer;
+  clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px);
+  transition: background 0.25s, color 0.25s;
+}
+
+.shape input,
+.stone input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.shape:has(:checked) {
+  background: var(--ink);
+  color: #fff;
+}
+
+.shape:has(:focus-visible) {
+  background: #c5cbce;
+}
+
+.shape:has(:checked:focus-visible) {
+  background: #4a4f53;
+}
+
+@media (hover: hover) {
+  .shape:not(:has(:checked)):hover {
+    background: #d6dadc;
+  }
+}
+
+.name {
+  font-size: 25px;
+  line-height: 1;
+}
+
+.letter {
+  font-family: var(--font-display), serif;
+  font-size: 29px;
+  line-height: 1;
+}
+
+.stones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.stone {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  cursor: pointer;
+}
+
+.stone span {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  color: rgb(255 255 255 / 0.62);
+  background: radial-gradient(circle at 34% 28%, var(--light), var(--deep) 78%);
+  transition: transform 0.3s var(--ease);
+}
+
+.stone::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ink);
+  opacity: 0;
+  transform: scale(0.82);
+  transition: opacity 0.25s, transform 0.3s var(--ease);
+  pointer-events: none;
+}
+
+.stone:has(:checked)::after {
+  opacity: 1;
+  transform: none;
+}
+
+.stone:has(:focus-visible) {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+  border-radius: 50%;
+}
+
+.stone .diamond {
+  --light: #ffffff;
+  --deep: #c9d3d8;
+  color: #77848b;
+}
+
+.sapphire {
+  --light: #5b84f0;
+  --deep: #14268f;
+}
+
+.ruby {
+  --light: #f2566a;
+  --deep: #970b26;
+}
+
+.emerald {
+  --light: #46c684;
+  --deep: #04663a;
+}
+
+.amethyst {
+  --light: #b67bea;
+  --deep: #542091;
+}
+
+.aquamarine {
+  --light: #b9eef6;
+  --deep: #3f9db2;
+}
+
+.garnet {
+  --light: #b93a45;
+  --deep: #4f0711;
+}
+
+.peridot {
+  --light: #cbe866;
+  --deep: #6b8e12;
+}
+
+.tourmaline {
+  --light: #ffa3c4;
+  --deep: #cf3f76;
+}
+
+.citrine {
+  --light: #ffdc72;
+  --deep: #cb8108;
+}

@@ -1,0 +1,12 @@
+.layer {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  overflow: clip;
+  pointer-events: none;
+}
+
+.fleck {
+  position: absolute;
+  will-change: transform, opacity;
+}

@@ -1,0 +1,65 @@
+.maker {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 72px);
+  padding-right: var(--gutter);
+  margin-top: var(--section);
+  overflow: clip;
+}
+
+/* The chain comes down from above, so it fades in rather than being cut off. */
+.stage {
+  height: min(88svh, 860px);
+  min-height: 520px;
+  mask-image: linear-gradient(to bottom, transparent, #000 22%);
+}
+
+.options {
+  display: grid;
+  gap: 24px;
+  margin-top: clamp(24px, 3vw, 44px);
+}
+
+.metal legend {
+  font-size: 15px;
+  color: var(--soft);
+  margin-bottom: 8px;
+}
+
+.metal legend strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 34px;
+}
+
+/* On a phone the two share the row evenly, and stay together. */
+@media (max-width: 480px) {
+  .actions > * {
+    flex: 1 1 0;
+    padding-inline: 14px;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 860px) {
+  .maker {
+    grid-template-columns: minmax(0, 1fr);
+    padding-inline: var(--gutter);
+    gap: 8px;
+  }
+
+  .stage {
+    height: 104vw;
+    max-height: 62svh;
+    min-height: 340px;
+    margin-inline: calc(var(--gutter) * -1);
+  }
+}

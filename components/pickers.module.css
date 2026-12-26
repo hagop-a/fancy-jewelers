@@ -1,0 +1,117 @@
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.option {
+  position: relative;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.option input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.cut {
+  width: 58px;
+  height: 58px;
+  color: var(--soft);
+  transition: color 0.25s, background 0.25s;
+  clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px);
+}
+
+.cut svg {
+  --weight: 0.8;
+}
+
+.cut:has(:checked) {
+  background: var(--ink);
+  color: #fff;
+}
+
+.cut:has(:focus-visible) {
+  background: #cfd4d6;
+  color: var(--ink);
+}
+
+.cut:has(:checked:focus-visible) {
+  background: #44494d;
+  color: #fff;
+}
+
+@media (hover: hover) {
+  .cut:not(:has(:checked)):hover {
+    background: #e3e6e7;
+    color: var(--ink);
+  }
+}
+
+.metal {
+  width: 44px;
+  height: 44px;
+}
+
+.metal span {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.14);
+  transition: transform 0.3s var(--ease);
+}
+
+.metal::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ink);
+  opacity: 0;
+  transform: scale(0.8);
+  transition: opacity 0.25s, transform 0.3s var(--ease);
+  pointer-events: none;
+}
+
+.metal:has(:checked)::after {
+  opacity: 1;
+  transform: none;
+}
+
+.metal:has(:focus-visible) {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+  border-radius: 50%;
+}
+
+.yellow {
+  background: linear-gradient(140deg, #fbe7b8 12%, #dfb35c 48%, #a87a2b 88%);
+}
+
+.white {
+  background: linear-gradient(140deg, #ffffff 12%, #cfd2d5 48%, #8d9296 88%);
+}
+
+.rose {
+  background: linear-gradient(140deg, #fbdccd 12%, #dd9f84 48%, #a9674d 88%);
+}
+
+@media (max-width: 860px) {
+  .row {
+    gap: 4px;
+  }
+
+  .cut {
+    width: 48px;
+    height: 48px;
+  }
+
+  .cut svg {
+    scale: 0.86;
+  }
+}

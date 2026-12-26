@@ -1,0 +1,274 @@
+.studio {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  align-items: start;
+}
+
+/* Among other sections it needs room above it. On its own page it starts at the top. */
+.studio:not([data-page]) {
+  margin-top: var(--section);
+}
+
+.panel {
+  padding: clamp(56px, 7vw, 120px) clamp(28px, 4vw, 72px) clamp(64px, 7vw, 120px) var(--gutter);
+  max-width: 720px;
+}
+
+.panel > h1,
+.panel > h2 {
+  font-size: clamp(38px, 4.4vw, 68px);
+}
+
+.lede {
+  margin-top: 18px;
+  font-size: clamp(18px, 1.35vw, 20px);
+  max-width: 27em;
+}
+
+.start {
+  display: grid;
+  gap: 18px;
+  margin-top: clamp(28px, 3vw, 44px);
+}
+
+.words {
+  display: grid;
+  justify-items: start;
+}
+
+.words label {
+  font-size: 15px;
+  color: var(--soft);
+}
+
+.words textarea {
+  display: block;
+  width: 100%;
+  padding: 6px 0 10px;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--ink);
+  border-radius: 0;
+  font-family: var(--font-display), serif;
+  font-size: clamp(24px, 2.1vw, 32px);
+  line-height: 1.25;
+  resize: none;
+  field-sizing: content;
+  min-height: 2.9em;
+}
+
+.words textarea::placeholder {
+  color: #8b9397;
+  opacity: 1;
+}
+
+.words textarea:focus {
+  outline: none;
+  border-bottom-color: var(--gold);
+  box-shadow: 0 1px 0 var(--gold);
+}
+
+.words > button {
+  margin-top: 16px;
+}
+
+.reply:not(:empty) {
+  margin-top: 16px;
+}
+
+.reply p + p {
+  margin-top: 6px;
+}
+
+.reply button {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  /* Taller to touch without spreading the lines apart. */
+  padding-block: 8px;
+  margin-block: -8px;
+}
+
+.ideas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  margin-top: 14px;
+}
+
+.ideas button {
+  min-height: 44px;
+  color: var(--soft);
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 0.26em;
+  transition: color 0.25s, text-decoration-color 0.25s;
+}
+
+@media (hover: hover) {
+  .ideas button:hover {
+    color: var(--ink);
+    text-decoration-color: currentColor;
+  }
+}
+
+.choices {
+  display: grid;
+  gap: 26px;
+  margin-top: 40px;
+  padding-top: 34px;
+  border-top: 1px solid var(--line);
+}
+
+/* Choices come and go with the kind of piece. */
+.choices > * {
+  animation: arrive 0.45s var(--ease);
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.group legend,
+.size label {
+  display: block;
+  font-size: 15px;
+  color: var(--soft);
+  margin-bottom: 8px;
+}
+
+.group legend strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.size {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 24px;
+}
+
+.size label {
+  flex-basis: 100%;
+}
+
+.size select {
+  appearance: none;
+  width: min(100%, 260px);
+  min-height: 50px;
+  padding: 10px 42px 10px 0;
+  border: 0;
+  border-bottom: 1px solid var(--ink);
+  border-radius: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8' fill='none' stroke='%2316181a' stroke-width='1.4'%3E%3Cpath d='m1 1 6 6 6-6'/%3E%3C/svg%3E") right 6px center no-repeat;
+  font-size: 18px;
+}
+
+.case {
+  margin-top: 20px;
+  color: var(--soft);
+}
+
+.case a {
+  color: var(--ink);
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 560px;
+  background: var(--tile);
+  scroll-margin-top: var(--header);
+}
+
+.viewer {
+  position: absolute;
+  inset: 0 0 72px;
+}
+
+/* Only its buttons catch the pointer, so the piece can be dragged from anywhere. */
+.foot {
+  position: absolute;
+  left: 28px;
+  right: var(--gutter);
+  bottom: 20px;
+  pointer-events: none;
+}
+
+.views {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  font-size: 16px;
+}
+
+.views button {
+  min-height: 44px;
+  color: var(--soft);
+  pointer-events: auto;
+  transition: color 0.25s;
+}
+
+.views button[aria-pressed="true"] {
+  color: var(--ink);
+}
+
+.views span {
+  margin-left: auto;
+  color: var(--soft);
+}
+
+.caption {
+  /* Two lines' worth, so the buttons above stay put as the words change. */
+  min-height: 2.7em;
+  line-height: 1.35;
+}
+
+@media (max-width: 860px) {
+  .studio {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* The preview stays in view under the header while the choices scroll beneath it. */
+  .stage {
+    order: -1;
+    z-index: 1;
+    top: var(--header);
+    height: 44svh;
+    min-height: 260px;
+  }
+
+  .studio[data-page] {
+    padding-top: var(--header);
+  }
+
+  .viewer {
+    inset: 0 0 30px;
+  }
+
+  .foot {
+    left: var(--gutter);
+    bottom: 0;
+  }
+
+  /* Said by the viewer's label too; there is no room to spare for it here. */
+  .caption {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .panel {
+    padding: 32px var(--gutter) 56px;
+    max-width: none;
+  }
+}

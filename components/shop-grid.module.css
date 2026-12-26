@@ -1,0 +1,103 @@
+.shop {
+  padding-top: calc(var(--header) + clamp(36px, 5vw, 80px));
+  padding-bottom: var(--section);
+}
+
+.shop h1 {
+  font-size: clamp(44px, 6.4vw, 100px);
+  letter-spacing: -0.02em;
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 40px;
+  margin-top: clamp(24px, 3vw, 44px);
+  padding-block: 14px;
+  border-block: 1px solid var(--line);
+}
+
+.kinds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 26px;
+}
+
+.kinds a {
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+  color: var(--soft);
+  transition: color 0.25s;
+}
+
+.kinds a[aria-current] {
+  color: var(--ink);
+}
+
+@media (hover: hover) {
+  .kinds a:hover {
+    color: var(--ink);
+  }
+}
+
+.metal {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.metal legend {
+  float: left;
+  min-width: 9.2em;
+  text-align: right;
+  font-size: 16px;
+  color: var(--soft);
+}
+
+.metal legend strong {
+  color: var(--ink);
+  font-weight: 400;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(32px, 3.6vw, 60px) clamp(12px, 1.4vw, 24px);
+  margin-top: clamp(24px, 3vw, 44px);
+}
+
+.ask {
+  margin-top: clamp(64px, 8vw, 120px);
+  font-family: var(--font-display), serif;
+  font-size: clamp(24px, 2.4vw, 36px);
+  line-height: 1.25;
+}
+
+@media (max-width: 1200px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bar {
+    padding-block: 8px 12px;
+  }
+
+  .metal legend {
+    text-align: left;
+    min-width: 0;
+    margin-right: 6px;
+  }
+
+  .kinds {
+    gap: 0 22px;
+  }
+}

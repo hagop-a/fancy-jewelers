@@ -1,0 +1,417 @@
+.story {
+  position: relative;
+  height: var(--long);
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 540px;
+  overflow: clip;
+  /*
+   * --night goes from 0 to 1 while an animation is dark. The page passes through the blue of
+   * evening on the way, and the words turn light about half way there.
+   */
+  --evening: clamp(0%, calc(var(--night, 0) * 200%), 100%);
+  --late: clamp(0%, calc(var(--night, 0) * 200% - 100%), 100%);
+  --dark: clamp(0%, calc(var(--night, 0) * 400% - 130%), 100%);
+  --ground: color-mix(in oklab, color-mix(in oklab, #f5f6f6, #6f83b4 var(--evening)), #0c111c var(--late));
+  background: var(--ground);
+  color: color-mix(in oklab, #16181a, #f5f6f6 var(--dark));
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.2s var(--ease);
+}
+
+.ready .canvas {
+  opacity: 1;
+}
+
+.canvas canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* On phones the words sit over the lower part of the ring, so it fades out behind them. */
+.veil {
+  display: none;
+}
+
+/* Inside the diamond there is light everywhere, so it is dimmed behind the captions. */
+[data-film="light"] .veil {
+  display: block;
+  position: absolute;
+  inset: 0 48% 0 0;
+  opacity: 0;
+  background: linear-gradient(to right, color-mix(in oklab, var(--ground) 95%, transparent), color-mix(in oklab, var(--ground) 88%, transparent) 58%, transparent);
+  pointer-events: none;
+}
+
+.together {
+  white-space: nowrap;
+}
+
+/* The headline rests on the gold bar, which sits 66% of the way down. */
+.hero {
+  position: absolute;
+  inset: 0;
+  padding-inline: var(--gutter);
+  pointer-events: none;
+  will-change: opacity;
+}
+
+.hero > * {
+  pointer-events: auto;
+}
+
+.title {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(34% + 2.2vw);
+  padding-inline: var(--gutter);
+  font-size: clamp(52px, 9.1vw, 164px);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+}
+
+.below {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(66% + 34px);
+  padding-inline: var(--gutter);
+  display: grid;
+  grid-template-columns: minmax(0, 30em) auto;
+  justify-content: space-between;
+  gap: 24px;
+  align-items: start;
+}
+
+.lede {
+  font-size: clamp(17px, 1.35vw, 21px);
+  line-height: 1.45;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.cue {
+  position: absolute;
+  bottom: 26px;
+  left: var(--gutter);
+  font-size: 15px;
+  color: var(--soft);
+}
+
+.steps {
+  position: absolute;
+  inset: 0;
+  padding-inline: var(--gutter);
+  pointer-events: none;
+}
+
+.step {
+  position: absolute;
+  top: 50%;
+  left: var(--gutter);
+  width: min(27vw, 440px);
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+/* Something crosses the middle of the page here, so the caption waits above it. */
+.step[data-high] {
+  top: 25%;
+}
+
+/* The ends of the bar swing up past the first caption, so the line is kept short. */
+[data-film="bench"] .step[data-high] p {
+  max-width: 14em;
+}
+
+.step h2 {
+  font-size: clamp(32px, 3.5vw, 56px);
+  line-height: 1.06;
+}
+
+.step p {
+  margin-top: 18px;
+  font-size: clamp(17px, 1.3vw, 20px);
+  color: color-mix(in oklab, #5a6064, #c3c9d2 var(--dark));
+  max-width: 24em;
+}
+
+.finale {
+  position: absolute;
+  left: var(--gutter);
+  top: 50%;
+  width: min(32vw, 480px);
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+
+.skip {
+  position: absolute;
+  left: var(--gutter);
+  bottom: 14px;
+  padding: 12px 0;
+  font-size: 15px;
+  color: color-mix(in oklab, #5a6064, #c3c9d2 var(--dark));
+  background: none;
+  border: 0;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 5px;
+  transition: color 0.2s, text-decoration-color 0.2s;
+}
+
+.skip:hover {
+  color: inherit;
+  text-decoration-color: currentColor;
+}
+
+.finale h2 {
+  font-size: clamp(34px, 3.9vw, 62px);
+  line-height: 1.04;
+}
+
+.said {
+  margin-top: 18px;
+  font-size: clamp(17px, 1.3vw, 20px);
+  color: var(--soft);
+  max-width: 24em;
+}
+
+.picker {
+  margin-top: clamp(20px, 3.2vh, 34px);
+}
+
+.picker legend {
+  font-size: 15px;
+  color: var(--soft);
+  padding: 0;
+  margin-bottom: 12px;
+}
+
+.picker legend strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.choice {
+  margin-top: clamp(24px, 4vh, 40px);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+@media (max-width: 860px), (max-aspect-ratio: 1 / 1) {
+  .veil,
+  [data-film="light"] .veil {
+    display: block;
+    position: absolute;
+    inset: auto 0 0;
+    height: 44%;
+    opacity: 0;
+    background: linear-gradient(to bottom, transparent, color-mix(in oklab, var(--ground) 94%, transparent) 38%, var(--ground) 60%);
+    pointer-events: none;
+  }
+
+  .story {
+    height: var(--long-phone);
+  }
+
+  .title {
+    font-size: clamp(50px, 14.6vw, 112px);
+    bottom: calc(34% + 20px);
+  }
+
+  .below {
+    grid-template-columns: 1fr;
+    top: calc(66% + 24px);
+    gap: 18px;
+  }
+
+  .cue {
+    display: none;
+  }
+
+  .step,
+  .finale {
+    --rest: 0px;
+  }
+
+  .step,
+  .step[data-high] {
+    top: auto;
+    bottom: max(8svh, 64px);
+    left: 0;
+    right: 0;
+    width: auto;
+    padding-inline: var(--gutter);
+  }
+
+  .step h2 {
+    font-size: clamp(30px, 8.4vw, 48px);
+    max-width: 12em;
+  }
+
+  .step p {
+    margin-top: 10px;
+  }
+
+  [data-film="bench"] .step[data-high] p {
+    max-width: 24em;
+  }
+
+  .skip {
+    bottom: 6px;
+  }
+
+  .finale {
+    top: auto;
+    bottom: max(3svh, 20px);
+    left: 0;
+    right: 0;
+    width: auto;
+    padding-inline: var(--gutter);
+  }
+
+  .finale h2 {
+    font-size: clamp(30px, 8.4vw, 44px);
+  }
+
+  .picker {
+    margin-top: 14px;
+  }
+
+  .picker legend {
+    margin-bottom: 8px;
+  }
+
+  .choice {
+    margin-top: 18px;
+  }
+}
+
+/*
+ * Without scroll-driven motion the words read top to bottom, and the finished ring
+ * stays beside them. It is still in view at the end, where its cut and metal are picked.
+ */
+.still.story {
+  height: auto;
+}
+
+.still .stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(24px, 4vw, 72px);
+  height: auto;
+  min-height: 0;
+  padding-inline: var(--gutter);
+  overflow: visible;
+}
+
+.still .canvas {
+  position: sticky;
+  top: 0;
+  grid-area: 1 / 2 / span 3;
+  height: 100svh;
+  opacity: 1;
+}
+
+.still .hero,
+.still .steps,
+.still .title,
+.still .below,
+.still .step,
+.still .finale {
+  position: static;
+  width: auto;
+  padding-inline: 0;
+  opacity: 1 !important;
+  transform: none !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+}
+
+.still .hero,
+.still .finale {
+  display: grid;
+  align-content: center;
+  grid-column: 1;
+  min-height: 100svh;
+  padding-top: var(--header);
+}
+
+.still .title {
+  font-size: clamp(46px, 6vw, 104px);
+}
+
+.still .below {
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: 28px;
+}
+
+.still .steps {
+  display: grid;
+  gap: clamp(40px, 5vw, 72px);
+  grid-column: 1;
+}
+
+.still .step h2 {
+  font-size: clamp(28px, 2.6vw, 40px);
+}
+
+.still .step p {
+  margin-top: 10px;
+}
+
+.still .cue,
+.still .skip,
+.still .veil {
+  display: none;
+}
+
+@media (max-width: 860px), (max-aspect-ratio: 1 / 1) {
+  .still .stage {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: var(--header);
+  }
+
+  /* Stays under the header while the words scroll beneath it. */
+  .still .canvas {
+    top: var(--header);
+    z-index: 1;
+    grid-area: auto;
+    height: 42svh;
+    margin-inline: calc(var(--gutter) * -1);
+    background-color: var(--paper);
+  }
+
+  .still .hero,
+  .still .finale {
+    min-height: 0;
+    padding-block: 28px 56px;
+  }
+}
+
+/* No WebGL at all: show the photograph of the finished ring. */
+.flat .canvas {
+  background: var(--paper) var(--photo) center / contain no-repeat;
+}

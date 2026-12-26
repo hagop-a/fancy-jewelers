@@ -1,0 +1,43 @@
+.setup {
+  padding-top: calc(var(--header) + 56px);
+  padding-bottom: var(--section);
+}
+
+.setup > p {
+  margin-block: 16px 36px;
+  max-width: 40em;
+}
+
+.setup h1 {
+  font-size: clamp(40px, 5vw, 72px);
+}
+
+.setup h2 {
+  font-size: 25px;
+}
+
+.setup li {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 16px;
+  padding-block: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.setup li strong {
+  color: #a3331f;
+  font-weight: 500;
+  line-height: 29px;
+}
+
+.setup li strong[data-state="set"] {
+  color: #2c6b45;
+}
+
+.setup li strong[data-state="optional"] {
+  color: var(--soft);
+}
+
+.setup code {
+  font-size: 15px;
+}
