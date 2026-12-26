@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { NotFinished, OrderDone, OrderFromHere } from "@/components/order-done";
+import { FILES_ONLY } from "@/lib/base";
 import { links } from "@/lib/server/links";
 import { settle } from "@/lib/server/payments";
 import type { Placed } from "@/lib/order";
@@ -19,6 +20,7 @@ export default function OrderPage({ searchParams }: PageProps<"/order">) {
 }
 
 async function Order({ searchParams }: Pick<PageProps<"/order">, "searchParams">) {
+  if (FILES_ONLY) return <OrderFromHere />;
   const { session_id: id } = await searchParams;
   // Orders paid at the counter never went to Stripe; the browser that placed one remembers it.
   if (id === undefined) return <OrderFromHere />;

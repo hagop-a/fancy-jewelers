@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { asset } from "@/lib/base";
 import { CUT_LABEL, METAL_LABEL, type Metal } from "@/lib/catalog";
 import type { Film as Details } from "@/lib/films";
 import type { FilmScene } from "@/lib/films/scene";
@@ -231,7 +232,7 @@ export function Film({ film }: { film: Details }) {
     "--long": `${film.length[0] * 100}svh`,
     "--long-phone": `${film.length[1] * 100}svh`,
     // Only fetched where there is no 3D to draw with.
-    "--photo": `url("${fill(film.photo ?? "/pieces/{cut}-solitaire-diamond-{metal}-front.webp")}")`,
+    "--photo": `url("${asset(fill(film.photo ?? "/pieces/{cut}-solitaire-diamond-{metal}-front.webp"))}")`,
   } as CSSProperties;
 
   return (

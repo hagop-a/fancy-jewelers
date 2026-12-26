@@ -4,6 +4,7 @@ import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { TextDialog } from "@/components/text-dialog";
 import { MOTION_SCRIPT } from "@/lib/motion";
+import { FILES_ONLY } from "@/lib/base";
 import { siteUrl } from "@/lib/server/links";
 import { directionsHref, shop } from "@/lib/shop";
 import "./globals.css";
@@ -39,6 +40,8 @@ const business = {
 
 export const metadata: Metadata = {
   metadataBase: address ? new URL(address) : undefined,
+  // The copy on GitHub Pages is for showing people, not for finding in a search.
+  robots: FILES_ONLY ? { index: false } : undefined,
   title: { default: "Fancy Jewelers, Westland MI", template: "%s | Fancy Jewelers" },
   description: "Custom rings, name pendants, fine jewelry and repairs, all done in-house by Sam Alajajian in Westland, Michigan.",
 };

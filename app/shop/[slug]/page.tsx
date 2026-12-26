@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { ProductCard } from "@/components/product-card";
 import { ProductDetail, ProductDetailFromUrl } from "@/components/product-detail";
 import styles from "@/components/product-detail.module.css";
+import { asset } from "@/lib/base";
 import { catalog, CATALOG_IS_SAMPLE, findProduct, KIND_LABEL } from "@/lib/catalog";
 import { siteUrl } from "@/lib/server/links";
 import { shop } from "@/lib/shop";
@@ -24,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       title: product.name,
       description: product.description,
-      images: [{ url: `/share/${product.slug}.jpg`, width: 1200, height: 630, alt: `${product.name} in yellow gold` }],
+      images: [{ url: asset(`/share/${product.slug}.jpg`), width: 1200, height: 630, alt: `${product.name} in yellow gold` }],
     },
     twitter: { card: "summary_large_image" },
     // Keep placeholder prices out of search results.

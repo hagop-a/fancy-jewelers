@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import type { Next } from "@/app/api/checkout/route";
+import { FILES_ONLY } from "@/lib/base";
 import { emptyBag, orderMessage, useBag } from "@/lib/bag";
 import { CATALOG_IS_SAMPLE, findProduct, money, picture } from "@/lib/catalog";
 import {
@@ -109,6 +110,7 @@ function CheckoutForm({ items, card }: { items: BagItem[]; card: Card }) {
     event.preventDefault();
     const { problems: wrong } = checkOrder(request);
     if (Object.keys(wrong).length) return show(wrong);
+    if (FILES_ONLY) return setByText(true);
     setSending(true);
     setFailure("");
     setByText(false);

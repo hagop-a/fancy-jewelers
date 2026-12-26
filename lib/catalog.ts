@@ -1,3 +1,4 @@
+import { asset } from "./base";
 import type { Cut } from "./jewel/cuts";
 import type { Metal } from "./jewel/metals";
 import { lettersIn, type Band, type Finish } from "./jewel/names";
@@ -242,4 +243,4 @@ export type View = "front" | "side";
 /** The picture for a piece: a real photo if there is one, otherwise the render. */
 export const picture = (product: Product, metal: Metal, view: View = "front", band?: Band) =>
   product.photo ??
-  `/pieces/${product.slug}${band === "diamond" && product.diamondBand ? "-diamond" : ""}-${metal}-${view}.webp`;
+  asset(`/pieces/${product.slug}${band === "diamond" && product.diamondBand ? "-diamond" : ""}-${metal}-${view}.webp`);

@@ -1,3 +1,4 @@
+import { asset } from "@/lib/base";
 import type { Cut } from "@/lib/jewel/cuts";
 import { CUT_RATIO } from "@/lib/jewel/shapes";
 
@@ -18,7 +19,7 @@ export function Facets({ cut, size, className }: { cut: Cut; size: number; class
       style={{ strokeWidth: `calc(var(--weight, 1) * ${unit})` }}
       aria-hidden="true"
     >
-      <use href={`/cuts.svg#${cut}`} />
+      <use href={asset(`/cuts.svg#${cut}`)} />
     </svg>
   );
 }

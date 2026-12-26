@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { Field, Trap } from "@/components/field";
 import { TextSam } from "@/components/text-sam";
+import { FILES_ONLY, asset } from "@/lib/base";
 import { isEmail, isPhone } from "@/lib/contact";
 import { designQuery, type Design } from "@/lib/custom/design";
 import { shop } from "@/lib/shop";
@@ -11,7 +12,7 @@ import styles from "./ask-sam.module.css";
 type Answer = { sent: true; reference: string } | { sent: false };
 type State = { at: "closed" | "open" | "sending" | "failed" } | { at: "sent"; reference: string } | { at: "by-text" };
 
-const linkTo = (design: Design) => `${window.location.origin}/custom?${designQuery(design)}`;
+const linkTo = (design: Design) => `${window.location.origin}${asset("/custom")}?${designQuery(design)}`;
 
 /** Sends a finished design to the shop: by email if that is set up, otherwise as a text from the customer's own phone. */
 export function AskSam({
@@ -72,6 +73,7 @@ export function AskSam({
       requestAnimationFrame(() => box.current?.querySelector<HTMLElement>("[aria-invalid]")?.focus());
       return;
     }
+    if (FILES_ONLY) return setState({ at: "by-text" });
     setState({ at: "sending" });
     try {
       const response = await fetch("/api/quote", {

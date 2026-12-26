@@ -7,6 +7,7 @@ import { PieceViewer, type PieceHandle } from "@/components/piece-viewer";
 import { RingSizer } from "@/components/ring-sizer";
 import { Segments } from "@/components/segments";
 import { Entry } from "@/components/name-fields";
+import { FILES_ONLY } from "@/lib/base";
 import { RING_SIZE } from "@/lib/catalog";
 import { BLANK, isBlank, lighten, packArt, unpackArt, type Art } from "@/lib/custom/art";
 import {
@@ -34,6 +35,7 @@ const IDEAS = [
 
 /** Asks the server to read a description. If it can't be reached, the built-in reader does it here instead. */
 async function interpret(words: string, design: Design): Promise<Reading> {
+  if (FILES_ONLY) return readIdea(words, design);
   try {
     const answer = await fetch("/api/idea", {
       method: "POST",

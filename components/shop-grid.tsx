@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { ViewTransition } from "react";
+import { asset } from "@/lib/base";
 import { catalog, isMetal, KIND_LABEL, KINDS, type Kind, type Metal } from "@/lib/catalog";
 import { MetalPicker } from "./pickers";
 import { ProductCard } from "./product-card";
@@ -48,7 +49,7 @@ export function ShopGrid({ kind, metal }: { kind: Kind | null; metal: Metal }) {
         <MetalPicker
           className={styles.metal}
           value={metal}
-          onChange={(m) => window.history.replaceState(null, "", address(kind, m))}
+          onChange={(m) => window.history.replaceState(null, "", asset(address(kind, m)))}
         />
       </div>
       <SampleNote />
