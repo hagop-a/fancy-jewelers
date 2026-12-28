@@ -1,4 +1,4 @@
-/** TEMPORARY, with gift-wrap.tsx: draws the wrapping paper, and the tears made in it. */
+/** ARCHIVED, with gift-wrap.tsx: draws the wrapping paper, and the tears made in it. */
 
 type Point = { x: number; y: number; along: number; a: number; b: number; rimA: number; rimB: number; open: number };
 type Tear = { points: Point[]; length: number; fromEdge: boolean; done: boolean };

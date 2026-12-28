@@ -6,9 +6,8 @@ import { GiftPaper } from "./gift-paper";
 import styles from "./gift-wrap.module.css";
 
 /**
- * TEMPORARY: wraps the home page as a Christmas present. Hold and drag to tear the paper off.
- * To unwrap the site for good, delete gift-wrap.tsx, gift-wrap.module.css and gift-paper.ts,
- * and take <GiftWrap /> out of app/page.tsx.
+ * ARCHIVED, and not used by the site: wraps the home page as a Christmas present. Hold and drag
+ * to tear the paper off. README.md beside this says how to bring it back.
  */
 const GREETING = "Merry Christmas";
 const NAME = "Baba";
