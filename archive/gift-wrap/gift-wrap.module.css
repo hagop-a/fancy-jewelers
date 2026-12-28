@@ -1,4 +1,4 @@
-/* TEMPORARY: see gift-wrap.tsx. */
+/* ARCHIVED: see gift-wrap.tsx. */
 
 /* The page can't be scrolled while it is wrapped. */
 :global(html):has(.gift[data-stage="wrapped"]) {
