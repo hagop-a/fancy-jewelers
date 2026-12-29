@@ -1,6 +1,5 @@
 .reviews {
-  grid-column: 1 / -1;
-  margin-top: clamp(64px, 8vw, 120px);
+  padding-block: var(--section);
 }
 
 .head {

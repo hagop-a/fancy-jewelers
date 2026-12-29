@@ -5,6 +5,8 @@
     --tile: #ebeded;
     --ink: #16181a;
     --soft: #5a6064;
+    /* Sample words in a box. Any paler and they'd be too hard to read. */
+    --sample: #7e858a;
     --line: #d5d9da;
     --gold: #876220;
 

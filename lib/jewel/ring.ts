@@ -154,6 +154,28 @@ export class RingModel {
     this.update(FINISHED);
   }
 
+  /** Everything it is made of, for taking it apart. Another cut has other parts. */
+  get parts() {
+    const [band] = this.group.children;
+    const meshes = this.head.children as THREE.Mesh[];
+    const of = (geometry?: THREE.BufferGeometry) => meshes.find((mesh) => mesh.geometry === geometry);
+    return {
+      band: band as THREE.Mesh,
+      arches: this.arches.map((grid) => of(grid.geometry)!),
+      prongs: this.prongs.map(({ grid, out }) => ({ mesh: of(grid.geometry)!, out })),
+      rail: of(this.rail?.geometry)!,
+      collar: this.collar!,
+      gallery: of(this.gallery?.grid.geometry),
+      /** The tiny gold beads: the ones that hold the stones, and the ones along the edge. */
+      beads: [this.grips, this.edge].flatMap((set) => (set ? [set] : [])),
+    };
+  }
+
+  /** Puts the beads back where they belong after something else has moved them. */
+  settleBeads() {
+    this.smallLast = "";
+  }
+
   /** The metals to recolour together when the alloy changes. */
   get metals() {
     return [this.metal, this.settingMetal, this.drilled];

@@ -18,6 +18,11 @@ const vertexShader = /* glsl */ `
     attribute float turn;
     uniform float uArrive;
   #endif
+  #ifdef LAMP
+    // Something hot that the stones are near: where it is, and how big.
+    uniform vec4 uLamp;
+    varying vec4 vLamp;
+  #endif
   void main() {
     #ifdef ROUGH
       vWork = work;
@@ -40,6 +45,11 @@ const vertexShader = /* glsl */ `
     vX = normalize(m[0].xyz);
     vY = normalize(m[1].xyz);
     vZ = normalize(m[2].xyz);
+    #ifdef LAMP
+      vec3 way = uLamp.xyz - m[3].xyz;
+      float far = max(length(way), 1e-4), wide = min(uLamp.w / far, 0.999);
+      vLamp = vec4(way / far, sqrt(1.0 - wide * wide));
+    #endif
     #ifdef INSIDE
       // The camera is in the stone, so it fills the screen whichever way we look.
       vec4 ahead = inverse(projectionMatrix) * vec4(position.xy, 1.0, 1.0);
@@ -73,6 +83,12 @@ const fragmentShader = /* glsl */ `
   uniform vec3 uTint;
   uniform float uIor;
   uniform float uDark;
+
+  #ifdef LAMP
+    // The way to something hot, how wide it looks from here, and the light it gives.
+    varying vec4 vLamp;
+    uniform vec3 uGlow;
+  #endif
 
   #ifdef BEAMS
     // Rays crossing the stone, in its own space: where each begins, how far it has got, and its colour.
@@ -162,6 +178,12 @@ const fragmentShader = /* glsl */ `
     vec3 day = mix(vec3(l), uSetting * (0.45 + l), under * 0.26);
     // With the lights down there is a little blue left in the room, and the far lamps still show.
     vec3 dusk = vec3(0.05, 0.075, 0.14) * min(l, 2.2) + vec3(0.34, 0.37, 0.42) * max(l - 2.2, 0.0);
+    #ifdef LAMP
+      // Here there are lamps enough to make them flash, and hot gold for them to see.
+      float bright = min(l, 2.2) / 2.2, near = dot(d, vLamp.xyz);
+      dusk += vec3(0.62, 0.7, 0.84) * bright * bright * bright + vec3(0.3, 0.33, 0.38) * max(l - 2.2, 0.0);
+      dusk += uGlow * (smoothstep(vLamp.w - 0.03, vLamp.w + 0.03, near) + 0.16 * pow(max(near, 0.0), 5.0));
+    #endif
     return mix(day, dusk, uDark);
   }
 
@@ -384,6 +406,15 @@ export function createLitMaterial(shape: StoneShape, beams: Beams, inside: boole
   }
   Object.assign(material.uniforms, beams);
   return material;
+}
+
+/** Something hot near the stones: where it is and how big, and the light it gives. */
+export type Lamp = { uLamp: { value: THREE.Vector4 }; uGlow: { value: THREE.Color } };
+
+/** Lets a stone see it. Only does anything while the lights are down. Has to be done before the stone is first drawn. */
+export function nearLamp(material: GemMaterial, lamp: Lamp) {
+  material.defines.LAMP = "";
+  Object.assign(material.uniforms, lamp);
 }
 
 export type CuttingMaterial = GemMaterial & {

@@ -1,0 +1,102 @@
+.name {
+  margin-top: clamp(14px, 2.2vh, 24px);
+  max-width: 440px;
+}
+
+.shapes {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  max-width: 420px;
+}
+
+.shape {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 50px;
+  color: #3c4246;
+  background: #e4e7e8;
+  cursor: pointer;
+  clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px);
+  transition: background 0.2s, color 0.2s;
+}
+
+.shape input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.shape:has(:checked) {
+  background: var(--ink);
+  color: #fff;
+}
+
+.shape:has(:focus-visible) {
+  background: #c5cbce;
+}
+
+.shape:has(:checked:focus-visible) {
+  background: #4a4f53;
+}
+
+@media (hover: hover) {
+  .shape:not(:has(:checked)):hover {
+    background: #d6dadc;
+  }
+}
+
+@media (max-width: 860px) and (max-aspect-ratio: 13 / 10), (max-aspect-ratio: 1 / 1) {
+  .name {
+    margin-top: 10px;
+  }
+
+  .name input {
+    padding-bottom: 5px;
+    font-size: 34px;
+  }
+
+  .shape {
+    height: 44px;
+  }
+}
+
+/* On a short phone one row of them slides sideways, which leaves room for the piece. */
+@media (max-width: 480px) and (max-height: 720px) {
+  .shapes {
+    display: flex;
+    max-width: none;
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .shape {
+    flex: 0 0 46px;
+  }
+}
+
+/* A phone on its side. */
+@media (max-height: 560px) and (min-aspect-ratio: 13 / 10) {
+  .name {
+    margin-top: 6px;
+  }
+
+  .name input {
+    padding-bottom: 3px;
+    font-size: 27px;
+  }
+
+  .shapes {
+    gap: 4px;
+    max-width: 340px;
+  }
+
+  .shape {
+    height: 36px;
+  }
+}

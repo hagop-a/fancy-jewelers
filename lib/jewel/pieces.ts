@@ -648,10 +648,14 @@ const BLOCK_GAP = "16px";
 /** How far in from the edge polished letters go on curving. */
 const DOME = 0.075;
 
-/** The name pendant: letters on a backing plate, hanging from a small heart. */
-export function namePendant(o: PieceOptions & { style?: NameStyle }): Piece {
+/**
+ * A name pendant in its separate parts: the letters on their backing plate, and the small heart and chain they hang from.
+ * `chain` adds that much more of it at the top, for tall screens.
+ */
+export function nameParts(o: PieceOptions & { style?: NameStyle; chain?: number }) {
   const palette = new Palette(o.metal, o.samples, o.stone);
-  const group = new THREE.Group();
+  const letters = new THREE.Group();
+  const hanger = new THREE.Group();
   const style = o.style ?? "script";
   const iced = o.iced ?? true;
   const text = (o.text ?? "").trim() || SAMPLE_NAME;
@@ -706,8 +710,8 @@ export function namePendant(o: PieceOptions & { style?: NameStyle }): Piece {
   const scale = 2.5 / Math.max(width - pad * 2, 520);
   const origin: Point2 = [balance, (top + bottom) / 2];
   const stoneSize = Math.min(0.044, Math.max(0.026, 9.4 * scale));
-  group.add(relief(palette, plate, { scale, origin, depth: 0.09, bevel: 0.016 }));
-  group.add(
+  letters.add(relief(palette, plate, { scale, origin, depth: 0.09, bevel: 0.016 }));
+  letters.add(
     relief(palette, face, {
       scale,
       origin,
@@ -738,30 +742,50 @@ export function namePendant(o: PieceOptions & { style?: NameStyle }): Piece {
     ...(iced ? { bevel: 0.014, stones: { radius: 0.034, rim: 0.012 } } : { bevel: 0.05, reach: DOME }),
   });
   badge.position.set(0, heartY, 0.03);
-  group.add(badge);
+  hanger.add(badge);
 
   // Two short links drop from the heart to wherever the lettering is beneath them.
   for (const x of [-0.075, 0.075]) {
     const end = reach(x) - 0.05;
-    group.add(wire([v(x, heartY - 0.04, 0.07), v(x, (heartY + end) / 2, 0.065), v(x, end, 0.06)], 0.02, palette.metal));
+    hanger.add(wire([v(x, heartY - 0.04, 0.07), v(x, (heartY + end) / 2, 0.065), v(x, end, 0.06)], 0.02, palette.metal));
   }
   for (const side of [-1, 1]) {
     const curve = new THREE.CatmullRomCurve3([
       v(side * 0.1, heartY + 0.1, 0.05), v(side * 0.42, heartY + 0.42, 0.03),
       v(side * 0.86, heartY + 0.98, 0.01), v(side * 1.3, heartY + 1.75, 0),
+      ...(o.chain ? [v(side * (1.3 + o.chain * 0.36), heartY + 1.75 + o.chain * 0.6, 0), v(side * (1.3 + o.chain * 0.5), heartY + 1.75 + o.chain, 0)] : []),
     ]);
-    group.add(rope(palette, curve, 0.058));
+    hanger.add(rope(palette, curve, 0.058));
   }
 
-  const drop = (origin[1] - bottom) * scale;
-  const middle = (heartY + 0.35 + drop) / 2;
+  return {
+    palette, letters, hanger,
+    /** The outline of the plate, and what turns its pixels into places on the piece. */
+    plate, scale, origin,
+    /** The top and bottom of the letters, and how far they reach either side. */
+    top: crest,
+    bottom: (origin[1] - bottom) * scale,
+    left: (first - balance) * scale,
+    right: (final - balance) * scale,
+    /** How high up the heart is. */
+    heart: heartY,
+    /** Halfway up the whole of it, chain and all. */
+    middle: (heartY + 0.35 + (origin[1] - bottom) * scale) / 2,
+  };
+}
+
+/** The name pendant: letters on a backing plate, hanging from a small heart. */
+export function namePendant(o: PieceOptions & { style?: NameStyle }): Piece {
+  const { palette, letters, hanger, middle, left, right } = nameParts(o);
+  const group = new THREE.Group();
+  group.add(letters, hanger);
   group.position.y = -middle;
   const holder = new THREE.Group();
   holder.add(group);
   return finish(palette, holder, {
     ground: "wall",
     at: -0.13,
-    width: Math.max(2, Math.max(balance - first, final - balance) * 2 * scale + 0.3),
+    width: Math.max(2, Math.max(-left, right) * 2 + 0.3),
     front: { turn: 0, lift: 0.02, height: 2.7, focus: 0 },
     side: { turn: -0.55, lift: 0.14, height: 2.1, focus: -0.15 },
   });

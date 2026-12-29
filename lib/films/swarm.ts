@@ -12,6 +12,7 @@ import { films } from ".";
 import { condense, type Shown } from "./reveal";
 import { BaseScene, chance, samplesHere } from "./scene";
 import { SetRing } from "./set-ring";
+import { galaxy, takeStones } from "./swirl";
 
 /** Something the diamonds gather into, and the gold that appears behind them once they have. */
 type Shape = {
@@ -98,24 +99,7 @@ function necklace(samples: 1 | 2 | 4): Shape {
 function name(samples: 1 | 2 | 4): Shape {
   const piece = namePendant({ metal: "yellow", samples, fonts: lettering });
   const shown = { value: 0 };
-  const spots: Placement[] = [];
-  const at = new THREE.Matrix4();
-  piece.object.updateMatrixWorld(true);
-  const taken: THREE.InstancedMesh[] = [];
-  piece.object.traverse((o) => {
-    if (o instanceof THREE.InstancedMesh && o.geometry.getAttribute("turn")) taken.push(o);
-  });
-  for (const mesh of taken) {
-    for (let i = 0; i < mesh.count; i++) {
-      mesh.getMatrixAt(i, at);
-      at.premultiply(mesh.matrixWorld);
-      const position = new THREE.Vector3().setFromMatrixPosition(at);
-      spots.push({ position, facing: Z, size: new THREE.Vector3().setFromMatrixScale(at).x, roll: i * 0.7 });
-    }
-    mesh.parent!.remove(mesh);
-    mesh.geometry.dispose();
-    mesh.dispose();
-  }
+  const spots = takeStones(piece.object);
   const palette = { metal: piece.metals[0], satin: piece.metals[1], links: piece.metals[2] } as Palette;
   for (const metal of piece.metals) condense(metal, shown, new THREE.Vector4(1, 0, 0, 1.5));
   palette.dispose = () => piece.dispose();
@@ -238,7 +222,7 @@ export class Swarm extends BaseScene {
   /** Gives each shape's spots to diamonds that are already round that side, so they stream across instead of scrambling. */
   private assign() {
     const { count } = this;
-    let angles = Array.from({ length: count }, (_, i) => Math.atan2(this.galaxy(i, 0, this.s.a).y, this.s.a.x));
+    let angles = Array.from({ length: count }, (_, i) => Math.atan2(galaxy(i, 0, this.s.a).y, this.s.a.x));
     this.slots.length = 0;
     this.slots.push(new Int16Array(count).fill(-1));
     for (let k = 1; k < this.shapes.length; k++) {
@@ -254,16 +238,6 @@ export class Swarm extends BaseScene {
       this.slots.push(slots);
       angles = angles.map((angle, i) => (slots[i] < 0 ? angle : Math.atan2(spots[slots[i]].position.y, spots[slots[i]].position.x)));
     }
-  }
-
-  /** Where a diamond is in the opening: a wide, slowly turning swirl of them. */
-  private galaxy(i: number, time: number, to: THREE.Vector3) {
-    const far = Math.pow(chance(i, 1), 0.62);
-    const arm = i % 3;
-    const reach = 0.3 + far * 2.25;
-    const spread = (chance(i, 2) - 0.5) * lerp(2.6, 0.75, far) * (0.4 + chance(i, 3));
-    const angle = (arm / 3) * TAU + reach * 1.5 + spread - time * (0.16 / (0.45 + far));
-    return to.set(Math.cos(angle) * reach, (chance(i, 4) - 0.5) * 0.34 * (1.2 - far), Math.sin(angle) * reach);
   }
 
   /** Diamonds with nothing to do circle at a distance. */
@@ -394,7 +368,7 @@ export class Swarm extends BaseScene {
       const still_ = slotsB[i] >= 0 && e >= 1;
       if (!still_ || away > 0) {
         // Loose stones tumble.
-        const loose = Math.max(flying, slotsB[i] < 0 ? 1 : 0, away);
+        const loose = Math.max(flying, lerp(slotsA[i] < 0 ? 1 : 0, slotsB[i] < 0 ? 1 : 0, e), away);
         s.axis.set(chance(i, 31) - 0.5, chance(i, 32) - 0.5, chance(i, 33) - 0.5).normalize();
         s.qa.multiply(s.q.setFromAxisAngle(s.axis, loose * (t * (0.4 + chance(i, 34)) * idle + flying * 5 + i)));
       }
@@ -414,7 +388,7 @@ export class Swarm extends BaseScene {
   private place(i: number, k: number, spots: Placement[], slots: Int16Array, holder: THREE.Object3D, time: number, at: THREE.Vector3, turn: THREE.Quaternion) {
     const { s } = this;
     if (k === 0) {
-      this.galaxy(i, time, at).applyMatrix4(holder.matrixWorld);
+      galaxy(i, time, at).applyMatrix4(holder.matrixWorld);
       turn.setFromAxisAngle(X, 1.1);
       return lerp(0.024, 0.07, Math.pow(chance(i, 5), 2.6)) * holder.scale.x;
     }

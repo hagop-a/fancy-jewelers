@@ -28,6 +28,8 @@ type Outline = {
   line?: number;
   /** A different shape for the gold behind, where the front has gaps that should not go right through. */
   back?: string;
+  /** Holds the loose part in the middle when it's one piece of metal, with nothing behind it. */
+  bars?: string;
 };
 
 const at = (radius: number, degrees: number, cx = 50, cy = 50) => {
@@ -87,6 +89,7 @@ export const MOTIF_OUTLINE: Record<Motif, Outline> = {
   eye: {
     d: `${ALMOND}${disc(50, 50, 26)}${disc(50, 50, 14)}`,
     back: ALMOND,
+    bars: "M22 47.2L78 47.2L78 52.8L22 52.8Z",
   },
   butterfly: {
     d: "M50 36C47 16 30 4 13 7C3 9 3 24 8 36C12 46 20 52 31 53C18 57 14 69 19 80C24 91 38 91 45 79C48 74 50 68 50 62C50 68 52 74 55 79C62 91 76 91 81 80C86 69 82 57 69 53C80 52 88 46 92 36C97 24 97 9 87 7C70 4 53 16 50 36Z",

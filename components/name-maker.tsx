@@ -10,7 +10,7 @@ import { MetalPicker } from "./pickers";
 import { PieceViewer } from "./piece-viewer";
 import { TextSam } from "./text-sam";
 
-/** Home page section: type a name, see it hanging from a chain. */
+/** Home page section: type a name, see it hanging from a chain. A short version of the customization page, with the way there. */
 export function NameMaker() {
   const [design, setDesign] = useState<NameDesign>({ name: "", lettering: "script", finish: "diamonds" });
   const [metal, setMetal] = useState<Metal>("yellow");
@@ -18,6 +18,8 @@ export function NameMaker() {
   const shown = useDeferredValue(name || SAMPLE_NAME);
   const gold = METAL_LABEL[metal].toLowerCase();
   const query = new URLSearchParams({ name, lettering: design.lettering, finish: design.finish, metal });
+  // Whatever has been typed goes along. With nothing typed, the page opens on what the visitor last had there.
+  const same = new URLSearchParams({ piece: "pendant", shape: "name", text: name, lettering: design.lettering, finish: design.finish, stone: "diamond", metal });
 
   return (
     <section className={styles.maker} aria-labelledby="maker-title">
@@ -46,6 +48,9 @@ export function NameMaker() {
             Sizes and price
           </Link>
         </div>
+        <Link href={name ? `/custom?${same}` : "/custom"} className={styles.more}>
+          Customize more here
+        </Link>
       </div>
     </section>
   );

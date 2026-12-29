@@ -380,9 +380,7 @@ export class RingStory {
     stage.camera.lookAt(this.look);
     // Standing still, it has a place of its own beside the words instead of sharing the whole screen with them.
     const aside = this.still ? 0 : ASIDE(p);
-    const shiftX = -0.17 * aside * (1 - tall) * stage.width;
-    const shiftY = lerp(0, 0.13, tall) * aside * stage.height;
-    stage.camera.setViewOffset(stage.width, stage.height, shiftX, shiftY, stage.width, stage.height);
+    stage.compose(0.17 * aside * (1 - tall), 0.13 * aside * tall, this.still ? 0 : smooth(span(p, 0.9, 0.955)), 2.62 / height);
 
     const cut = span(p, ...CUTTING);
     this.moveStone(p, cut, { height, distance, aspect, tall, heroFocus, lift, idle });

@@ -11,9 +11,9 @@ import { Wordmark } from "./wordmark";
 const LINKS = [
   { href: "/shop", label: "Shop" },
   { href: "/custom", label: "Customize" },
-  { href: "/#bench", label: "Repairs" },
-  { href: "/#story", label: "Our story" },
-  { href: "/#visit", label: "Visit" },
+  { href: "/repairs", label: "Repairs" },
+  { href: "/story", label: "Our story" },
+  { href: "/visit", label: "Visit" },
 ];
 
 export function Header() {

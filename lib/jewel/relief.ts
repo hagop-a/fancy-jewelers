@@ -107,7 +107,7 @@ export const union = (a: Shape, b: Shape): Shape =>
   new Field(a.width, a.height, a.data.map((d, i) => Math.max(d, b.data[i])));
 
 /** Rounds off corners slightly, as casting and polishing would. */
-function soften(field: Field, passes = 3) {
+export function soften(field: Field, passes = 3) {
   const { width: w, height: h } = field;
   let source = field.data;
   for (let pass = 0; pass < passes; pass++) {
@@ -351,9 +351,9 @@ function contours(field: Field, level: number): Point2[][] {
 
 /**
  * Packs round stones into a shape: a row that follows the edge, then as many full
- * size stones as fit inside it, then smaller ones in the gaps.
+ * size stones as fit inside it, then smaller ones in the gaps. `edge` stops after the first row.
  */
-export function setStones(shape: Shape, o: { scale: number; origin: Point2; radius: number; rim: number }): StoneSpot[] {
+export function setStones(shape: Shape, o: { scale: number; origin: Point2; radius: number; rim: number; edge?: boolean }): StoneSpot[] {
   const r = o.radius / o.scale;
   const rim = o.rim / o.scale;
   const cell = r * 2;
@@ -403,7 +403,7 @@ export function setStones(shape: Shape, o: { scale: number; origin: Point2; radi
       walked += lengths[i];
     }
   }
-  for (const size of [1, 0.8, 0.62, 0.47]) {
+  for (const size of o.edge ? [] : [1, 0.8, 0.62, 0.47]) {
     const radius = r * size;
     const step = Math.max(1, radius * 0.28);
     for (let y = 0; y < shape.height && spots.length < limit; y += step) {

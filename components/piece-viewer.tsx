@@ -67,13 +67,12 @@ export function PieceViewer({
     const still = isStill();
     const stopListening = onStillChange(() => isStill() !== still && setRevived((n) => n + 1));
 
+    const parts = () => Promise.all([import("@/lib/jewel/viewer"), import("@/lib/jewel/stage")]);
     const load = async () => {
       if (loading) return;
       loading = true;
-      const [{ Viewer: Make }, { webglAvailable }] = await Promise.all([
-        import("@/lib/jewel/viewer"),
-        import("@/lib/jewel/stage"),
-      ]);
+      stopWaiting();
+      const [{ Viewer: Make }, { webglAvailable }] = await parts();
       if (gone) return;
       if (!webglAvailable()) {
         setFlat(true);
@@ -93,6 +92,17 @@ export function PieceViewer({
       if (onScreen) live.start();
     };
 
+    // Making a piece holds up everything else for a few frames. While it is still out of sight, that waits until nothing is moving.
+    let calm = 0;
+    const settle = () => {
+      clearTimeout(calm);
+      calm = window.setTimeout(load, 500);
+    };
+    const stopWaiting = () => {
+      clearTimeout(calm);
+      window.removeEventListener("scroll", settle);
+    };
+
     let onScreen = false;
     let inView = false;
     const watch = (rootMargin: string, run: (inside: boolean) => void) => {
@@ -101,8 +111,14 @@ export function PieceViewer({
       return watcher;
     };
     const watchers = [
-      // Made ready a screen ahead, so it is there by the time anyone reaches it.
-      watch("100% 0px", (near) => near && load()),
+      // Fetched a screen ahead and made as soon as there is a quiet moment, so it is there by the time anyone reaches it.
+      watch("100% 0px", (near) => {
+        if (!near || loading) return;
+        parts();
+        window.addEventListener("scroll", settle, { passive: true });
+        settle();
+      }),
+      watch("10% 0px", (close) => close && load()),
       // Only spends graphics power while it can be seen.
       watch("120px 0px", (seen) => {
         onScreen = seen;
@@ -117,6 +133,7 @@ export function PieceViewer({
     return () => {
       gone = true;
       stopListening();
+      stopWaiting();
       watchers.forEach((watcher) => watcher.disconnect());
       viewer.current = null;
       live?.dispose();

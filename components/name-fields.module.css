@@ -17,7 +17,7 @@
 }
 
 .entry input::placeholder {
-  color: #a9afb3;
+  color: var(--sample);
   opacity: 1;
 }
 

@@ -7,6 +7,7 @@ import { SoftShadow } from "@/lib/jewel/shadow";
 import { distanceFor, FOV } from "@/lib/jewel/stage";
 import type { Cut } from "@/lib/jewel/cuts";
 import { films } from ".";
+import { glowing } from "./reveal";
 import { BaseScene, samplesHere } from "./scene";
 import { SetRing } from "./set-ring";
 
@@ -122,18 +123,6 @@ const spectrum = /* glsl */ `
     return c * smoothstep(0.0, 0.1, h) * smoothstep(1.0, 0.86, h);
   }
 `;
-
-/** Adds light to the page rather than covering it. */
-const glowing = (options: THREE.ShaderMaterialParameters) =>
-  new THREE.ShaderMaterial({
-    transparent: true,
-    premultipliedAlpha: true,
-    blending: THREE.AdditiveBlending,
-    depthWrite: false,
-    side: THREE.DoubleSide,
-    toneMapped: false,
-    ...options,
-  });
 
 /** The lights go down, and one ray of light goes into a diamond. We go in after it. */
 export class Light extends BaseScene {
@@ -382,11 +371,10 @@ export class Light extends BaseScene {
     camera.lookAt(s.to);
     // Up beside the headline first, then beside the captions.
     const settle = smooth(span(p, 0.03, 0.11));
-    const right = lerp(lerp(0.42, 0.34, settle), 0, tall);
-    const up = lerp(lerp(0.5, 0, settle), lerp(0.46, 0.27, settle), tall);
-    if (this.still) camera.clearViewOffset();
-    else camera.setViewOffset(stage.width, stage.height, (-right * stage.width) / 2, (up * stage.height) / 2, stage.width, stage.height);
-    camera.updateProjectionMatrix();
+    const right = lerp(lerp(0.21, 0.17, settle), 0, tall);
+    const up = lerp(lerp(0.25, 0, settle), lerp(0.23, 0.135, settle), tall);
+    if (this.still) stage.compose(0, 0);
+    else stage.compose(right, up, this.ending, 2.62 / height);
     camera.updateMatrixWorld();
 
     // The light.

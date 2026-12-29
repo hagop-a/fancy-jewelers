@@ -58,7 +58,7 @@
 }
 
 .words textarea::placeholder {
-  color: #8b9397;
+  color: var(--sample);
   opacity: 1;
 }
 

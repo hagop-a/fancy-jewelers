@@ -103,6 +103,20 @@ function seatGeometry() {
   return merged;
 }
 
+/** A ring of wire with four prongs, to hold one big stone of this radius that faces us. */
+export function prongs(palette: Palette, r: number) {
+  const thick = r / 0.215;
+  const group = new THREE.Group();
+  const round = Array.from({ length: 48 }, (_, i) => new THREE.Vector3(Math.cos((i / 48) * TAU) * r * 0.8, Math.sin((i / 48) * TAU) * r * 0.8, 0));
+  group.add(wire(round, 0.018 * thick, palette.metal, { sides: 10, closed: true }));
+  for (let k = 0; k < 4; k++) {
+    const a = ((k + 0.5) / 4) * TAU;
+    const at = (out: number, z: number) => new THREE.Vector3(Math.cos(a) * r * out, Math.sin(a) * r * out, z * thick);
+    group.add(wire([at(0.8, -0.02), at(0.97, 0.05), at(1, 0.1), at(0.9, 0.135)], (f) => 0.02 * thick * Math.sqrt(1 - Math.pow(f, 6)), palette.metal, { sides: 10 }));
+  }
+  return group;
+}
+
 /** A line of stones, each in its own seat, joined by short links. */
 export function tennis(palette: Palette, places: Placement[], closed: boolean) {
   const group = new THREE.Group();
