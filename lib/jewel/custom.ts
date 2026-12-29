@@ -6,7 +6,7 @@ import type { Point2 } from "./cuts";
 import { wire } from "./grid";
 import { Palette, relief, rope } from "./parts";
 import { bail, buildPiece, finish, hang, namePendant, topOf, v, type Piece, type PieceOptions } from "./pieces";
-import { grow, joined, paint, type Shape } from "./relief";
+import { grow, joined, paint, union, type Shape } from "./relief";
 import { USUAL_CARAT } from "./ring";
 
 type Artist = (c: CanvasRenderingContext2D) => void;
@@ -139,6 +139,25 @@ function balance(shape: Shape) {
     }
   }
   return sum ? moment / sum : shape.width / 2;
+}
+
+/** One of the ready-made shapes as a single piece of metal, how big its pixels are, and the two it balances on and hangs from. */
+export function motifShape(motif: Motif) {
+  const { bars } = MOTIF_OUTLINE[motif];
+  const { face, back } = fitted({ ...motifWork(motif), back: bars ? (c) => c.fill(new Path2D(bars)) : undefined })!;
+  const shape = joined(bars ? union(face, back) : face, 30);
+  const box = extent(shape)!;
+  const middle = balance(shape);
+  let column = Math.round(middle);
+  for (let step = 0; step < shape.width / 2 && topOf(shape, column) === null; step++) {
+    column = Math.round(middle) + (step % 2 ? 1 : -1) * Math.ceil(step / 2);
+  }
+  return {
+    shape,
+    scale: 1.72 / FIELD,
+    origin: [middle, box.top + box.height / 2] as Point2,
+    loop: [column, topOf(shape, column) ?? box.top] as Point2,
+  };
 }
 
 /** Gold plate behind, and on it the shape itself, either filled with stones or puffed up and polished. */

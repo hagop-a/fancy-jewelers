@@ -1,0 +1,82 @@
+.bench {
+  padding-top: calc(var(--header) + clamp(36px, 5vw, 80px));
+  padding-bottom: var(--section);
+  overflow-x: clip;
+}
+
+.bench h1 {
+  max-width: 12em;
+  font-size: clamp(42px, 5.4vw, 84px);
+  letter-spacing: -0.02em;
+}
+
+.jobs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 56px clamp(24px, 4vw, 72px);
+  margin-top: clamp(36px, 4vw, 64px);
+}
+
+/* The drawings stand on one long line, which is the bench. */
+.jobs > section {
+  position: relative;
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 4;
+  gap: 0;
+  align-content: start;
+}
+
+.jobs svg {
+  align-self: end;
+}
+
+.jobs h2 {
+  position: relative;
+  padding-top: 26px;
+  font-size: clamp(24px, 2.1vw, 32px);
+  line-height: 1.16;
+}
+
+.jobs h2::before {
+  content: "";
+  position: absolute;
+  left: -100vw;
+  right: -100vw;
+  top: 0;
+  height: 1.5px;
+  background: var(--ink);
+}
+
+.jobs p {
+  margin-top: 12px;
+  color: var(--soft);
+  max-width: 27em;
+}
+
+.jobs .ways {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 22px;
+  color: var(--ink);
+}
+
+.ways a {
+  padding-block: 9px;
+}
+
+@media (max-width: 860px) {
+  .jobs {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 0;
+  }
+
+  .jobs > section {
+    grid-row: auto;
+    grid-template-rows: none;
+  }
+
+  .jobs svg {
+    max-width: 300px;
+  }
+}

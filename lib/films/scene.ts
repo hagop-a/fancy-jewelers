@@ -1,13 +1,15 @@
 import * as THREE from "three";
+import type { Motif } from "@/lib/custom/motifs";
 import type { Step } from "@/lib/films";
 import type { Cut } from "@/lib/jewel/cuts";
-import { clamp, lerp, pulse, smooth, span, TAU } from "@/lib/jewel/math";
+import { clamp, pulse, smooth, span, TAU } from "@/lib/jewel/math";
 import type { Metal } from "@/lib/jewel/metals";
 import { distanceFor, Stage } from "@/lib/jewel/stage";
 import { blendMetal, metalColor } from "@/lib/jewel/studio";
 
 /** What the page asks of an animation. Progress runs from 0, at the top of the page, to 1 at the end of it. */
 export interface FilmScene {
+  readonly stage: Pick<Stage, "room">;
   /** Gets everything ready to draw before it is needed. */
   warm(): Promise<void>;
   frame(progress: number, seconds: number): void;
@@ -18,12 +20,29 @@ export interface FilmScene {
   /** Whether a point on the canvas is on something that can be pressed. */
   touches(x: number, y: number): boolean;
   twirl(): void;
+  /** Turns the finished piece by hand, this far from facing us, or lets go of it. */
+  steer?(angle: number | null): void;
   setCut(cut: Cut): void;
   setMetal(metal: Metal): void;
+  /** What someone has typed, where the animation can make that. */
+  setName?(name: string): void;
+  /** The shape someone has picked, where the animation can make that. */
+  setShape?(shape: Motif): void;
+  /** Where the lines of text and the buttons under the headline are, for things that have to go round them: left, top, right and bottom, in pixels. */
+  around?(words: number[][]): void;
+  /** Where the headline is going to part, for things that fall through it. */
+  opening?(gap: Gap): void;
+  /** Does whatever pressing that place on the canvas should do. Left out, it is spun. */
+  tap?(x: number, y: number): void;
   dispose(): void;
   /** How dark the page is just now, from 0 to 1. The words over it turn light to match. */
   readonly night?: number;
+  /** How the sheet the words are on lies just now, as a CSS transform from its top left corner. Null while it is flat in front of us. */
+  readonly sheet?: string | null;
 }
+
+/** A gap in the headline, in pixels: where its middle is, how far it goes to each side of that, and the top and the bottom of the words. */
+export type Gap = { x: number; half: number; top: number; bottom: number };
 
 export type FilmSceneClass = new (host: HTMLElement, still: boolean, onContext?: (alive: boolean) => void) => FilmScene;
 
@@ -54,9 +73,12 @@ export abstract class BaseScene implements FilmScene {
   protected cut: Cut = "round";
   /** The captions that go with it, so things can keep out of their way. */
   protected readonly steps: readonly Step[] = [];
+  /** When the headline goes. */
+  protected readonly leave: readonly [number, number] = [0.02, 0.05];
   /** How much of the headline, and of a caption, is showing just now. */
   private readonly words = { headline: 1, caption: 0 };
-  /** Progress on the frame before. -1 until the first. */
+  /** Progress on this frame, and on the one before it. That is -1 until there has been one. */
+  protected progress = 0;
   protected before = -1;
   private ready = false;
   private readonly target = new THREE.Color();
@@ -98,7 +120,7 @@ export abstract class BaseScene implements FilmScene {
     const ease = 1 - Math.exp(-dt * 4);
     pointer.x += (pointer.tx - pointer.x) * ease;
     pointer.y += (pointer.ty - pointer.y) * ease;
-    if (whirl.left) {
+    if (whirl.left && !this.held) {
       // Gathers speed, then eases to a stop.
       const pull = 3.4;
       const steps = Math.max(1, Math.ceil(dt / 0.01));
@@ -113,8 +135,9 @@ export abstract class BaseScene implements FilmScene {
     for (const metal of this.metals) blendMetal(metal, this.metal, blend);
     this.target.copy(metalColor(this.metal));
     for (const setting of this.settings) setting.lerp(this.target, blend);
-    this.words.headline = this.still ? 0 : 1 - smooth(span(p, 0.02, 0.05));
+    this.words.headline = this.still ? 0 : 1 - smooth(span(p, ...this.leave));
     this.words.caption = this.still ? 0 : Math.max(0, ...this.steps.map(({ from, to }) => pulse(p, from - 0.035, from + 0.004, to - 0.012, to + 0.02)));
+    this.progress = p;
     this.draw(p, dt);
     this.stage.render();
     if (!this.still) this.stage.pace(dt);
@@ -138,8 +161,16 @@ export abstract class BaseScene implements FilmScene {
 
   /** Two whole turns, so it comes to rest just as it was. Pressing again adds more. */
   twirl() {
+    if (this.held) return;
     this.whirl.left = Math.min(this.whirl.left + TAU * 2, TAU * 6);
   }
+
+  steer(angle: number | null) {
+    this.held = angle !== null;
+    this.whirl.speed = 0;
+    this.whirl.left = -(angle ?? 0);
+  }
+  private held = false;
 
   setMetal(metal: Metal) {
     this.metal = metal;
@@ -154,21 +185,33 @@ export abstract class BaseScene implements FilmScene {
     return clamp((1.15 - this.stage.camera.aspect) / 0.4);
   }
 
+  /** How low the screen is for its width: 1 on a phone held sideways. */
+  protected get low() {
+    return clamp((560 - this.stage.height) / 140) * (1 - this.tall);
+  }
+
   /** The height that has to be in shot for both of these to fit. */
   protected fit(height: number, width: number) {
     return Math.max(height, width / this.stage.camera.aspect);
   }
 
   /**
-   * Slides the picture over to leave room for the words: to the right on a computer, upward on a phone.
-   * Standing still, the picture has a place of its own beside them, so it stays in the middle.
+   * Slides the picture over to leave room for the words: to the right on a computer, upward on a phone. By the time the
+   * last ones come in, the finished ring fits above them. `ring` is how tall it is, for a camera set up by shoot().
+   * Standing still, the picture has a place of its own beside the words, so it stays in the middle.
    */
-  protected aside(amount: number, right = 0.17, up = 0.13) {
+  protected aside(amount: number, ring = 2.62) {
     const { stage, tall } = this;
     const k = this.still ? 0 : amount;
-    stage.camera.setViewOffset(
-      stage.width, stage.height, -right * k * (1 - tall) * stage.width, lerp(0, up, tall) * k * stage.height, stage.width, stage.height,
-    );
+    stage.compose((0.17 + this.further * this.low) * k * (1 - tall), 0.13 * k * tall, this.ending, ring / this.shot.height);
+  }
+  /** How much further over it goes on a phone held sideways, for something wider than a ring. */
+  protected readonly further: number = 0;
+
+  /** 0 while there are captions, 1 once the last words are in. */
+  protected get ending() {
+    const last = this.steps[this.steps.length - 1].to;
+    return this.still ? 0 : smooth(span(this.progress, last - 0.02, last + 0.035));
   }
 
   /** Looks straight at a point from the front, with this much of the world from top to bottom. */

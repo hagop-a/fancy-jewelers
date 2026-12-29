@@ -1,0 +1,124 @@
+.visit {
+  padding-top: calc(var(--header) + clamp(28px, 3.4vw, 56px));
+  padding-bottom: var(--section);
+  overflow-x: clip;
+}
+
+.top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  column-gap: clamp(32px, 6vw, 120px);
+  align-items: end;
+}
+
+.top h1 {
+  padding-bottom: 0.34em;
+  font-size: clamp(42px, 5.4vw, 84px);
+  letter-spacing: -0.02em;
+}
+
+.top .shop {
+  position: relative;
+  /* Its ground is the line it stands on. */
+  top: 0.75px;
+  max-width: clamp(250px, 26vw, 390px);
+  /* It comes out as thick as that line, however big the drawing is. */
+  stroke-width: 1.6;
+}
+
+@media (min-width: 1100px) {
+  .top .shop {
+    stroke-width: 1.32;
+  }
+}
+
+@media (min-width: 1380px) {
+  .top .shop {
+    stroke-width: 1.09;
+  }
+}
+
+/* The shop stands on one long line, which is the street. */
+.details {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 40px clamp(32px, 6vw, 120px);
+  padding-top: clamp(32px, 3.6vw, 56px);
+}
+
+.details::before {
+  content: "";
+  position: absolute;
+  left: -100vw;
+  right: -100vw;
+  top: 0;
+  height: 1.5px;
+  background: var(--ink);
+}
+
+.go {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: clamp(22px, 2.4vw, 34px);
+}
+
+.address {
+  display: inline-block;
+  font-family: var(--font-display), serif;
+  font-size: clamp(26px, 3.1vw, 48px);
+  line-height: 1.24;
+  text-decoration-color: transparent;
+  transition: text-decoration-color 0.3s;
+}
+
+@media (hover: hover) {
+  .address:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+.details dl > div {
+  display: grid;
+  grid-template-columns: 7em 1fr;
+  align-items: center;
+  gap: 12px;
+  min-height: 53px;
+  border-bottom: 1px solid var(--line);
+}
+
+.details dl > div:first-child {
+  margin-top: -14px;
+}
+
+.details dt {
+  color: var(--soft);
+}
+
+.details dd a {
+  display: inline-block;
+  padding-block: 10px;
+  text-decoration-color: var(--line);
+}
+
+@media (max-width: 860px) {
+  .top,
+  .details {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .top h1 {
+    padding-bottom: 0.6em;
+  }
+
+  .details dl > div {
+    grid-template-columns: 6em 1fr;
+  }
+
+  .go > * {
+    flex: 1 1 0;
+    padding-inline: 14px;
+    white-space: nowrap;
+  }
+}

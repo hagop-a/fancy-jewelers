@@ -40,6 +40,25 @@
   margin-top: 34px;
 }
 
+/* The way to the whole customization page. */
+.more {
+  display: inline-block;
+  margin-top: clamp(26px, 2.6vw, 38px);
+  padding-block: 8px;
+  font-family: var(--font-display), serif;
+  font-size: clamp(25px, 2.2vw, 34px);
+  line-height: 1.2;
+  text-decoration-color: var(--gold);
+  text-underline-offset: 0.26em;
+  transition: color 0.3s;
+}
+
+@media (hover: hover) {
+  .more:hover {
+    color: var(--gold);
+  }
+}
+
 /* On a phone the two share the row evenly, and stay together. */
 @media (max-width: 480px) {
   .actions > * {

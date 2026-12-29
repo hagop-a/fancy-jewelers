@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { startTransition, useEffect, useId, useMemo, useRef, useState } from "react";
 import { MetalPicker, CutPicker } from "@/components/pickers";
 import { PieceViewer, type PieceHandle } from "@/components/piece-viewer";
 import { RingSizer } from "@/components/ring-sizer";
@@ -16,6 +16,7 @@ import {
 import { setDraft, useDraft } from "@/lib/custom/draft";
 import { readIdea, type Reading } from "@/lib/custom/read";
 import type { Picture } from "@/lib/custom/trace";
+import { isMetal } from "@/lib/jewel/metals";
 import { SAMPLE_LETTER, SAMPLE_NAME } from "@/lib/jewel/names";
 import { AskSam } from "./ask-sam";
 import styles from "./custom-studio.module.css";
@@ -62,11 +63,14 @@ export function CustomStudio({ heading: Heading = "h2", fromLink = false }: { he
   const [reading, setReading] = useState<Reading | null>(null);
   const [picture, setPicture] = useState<Picture | null>(null);
 
-  // A link to a design opens that design, and then gets out of the way.
+  // A link can open a design, or only a metal or one of the ways to start. Then it gets out of the way.
   useEffect(() => {
     if (!fromLink || !window.location.search) return;
     const query = new URLSearchParams(window.location.search);
+    const metal = query.get("metal");
     if (query.has("piece")) setDraft(designFromQuery(query));
+    else if (isMetal(metal)) setDraft({ metal });
+    if (query.get("start") === "drawing") startTransition(() => setStart("drawing"));
     window.history.replaceState(null, "", window.location.pathname);
   }, [fromLink]);
 

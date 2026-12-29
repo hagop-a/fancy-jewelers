@@ -7,18 +7,26 @@
   position: sticky;
   top: 0;
   height: 100svh;
-  min-height: 540px;
+  min-height: 320px;
   overflow: clip;
   /*
    * --night goes from 0 to 1 while an animation is dark. The page passes through the blue of
-   * evening on the way, and the words turn light about half way there.
+   * evening on the way, and the words turn light about half way there. They do that quickly,
+   * since halfway between dark and light they are hard to read.
    */
   --evening: clamp(0%, calc(var(--night, 0) * 200%), 100%);
   --late: clamp(0%, calc(var(--night, 0) * 200% - 100%), 100%);
-  --dark: clamp(0%, calc(var(--night, 0) * 400% - 130%), 100%);
-  --ground: color-mix(in oklab, color-mix(in oklab, #f5f6f6, #6f83b4 var(--evening)), #0c111c var(--late));
+  --dark: clamp(0%, calc(var(--night, 0) * 1000% - 430%), 100%);
+  --dusk: #6f83b4;
+  --ground: color-mix(in oklab, color-mix(in oklab, #f5f6f6, var(--dusk) var(--evening)), #0c111c var(--late));
   background: var(--ground);
   color: color-mix(in oklab, #16181a, #f5f6f6 var(--dark));
+  --quiet: color-mix(in oklab, color-mix(in oklab, #5a6064, #16181a var(--evening)), #c3c9d2 var(--dark));
+}
+
+/* Indoors, the lights just go down. */
+[data-film="dream"] .stage {
+  --dusk: #8f959f;
 }
 
 .canvas {
@@ -30,6 +38,16 @@
 
 .ready .canvas {
   opacity: 1;
+}
+
+/* The finished piece can be turned by dragging it sideways. Everything else a finger does still scrolls or zooms. */
+.story[data-turns] .stage {
+  touch-action: pan-y pinch-zoom;
+}
+
+.story[data-turning],
+.story[data-turning] * {
+  cursor: grabbing !important;
 }
 
 .canvas canvas {
@@ -50,6 +68,16 @@
   inset: 0 48% 0 0;
   opacity: 0;
   background: linear-gradient(to right, color-mix(in oklab, var(--ground) 95%, transparent), color-mix(in oklab, var(--ground) 88%, transparent) 58%, transparent);
+  pointer-events: none;
+}
+
+/* What hangs from above the page fades out behind the words of the header. */
+.brow {
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(var(--header) * 1.6);
+  opacity: 0;
+  background: linear-gradient(to bottom, color-mix(in oklab, var(--ground) 94%, transparent) 26%, color-mix(in oklab, var(--ground) 72%, transparent) 54%, transparent);
   pointer-events: none;
 }
 
@@ -79,6 +107,15 @@
   font-size: clamp(52px, 9.1vw, 164px);
   line-height: 0.98;
   letter-spacing: -0.025em;
+}
+
+/* The headline can come apart to let something fall through. The sheet it is on turns about its top left corner. */
+[data-parts] .hero {
+  transform-origin: 0 0;
+}
+
+[data-parts] .title > span {
+  display: inline-block;
 }
 
 .below {
@@ -147,7 +184,7 @@
 .step p {
   margin-top: 18px;
   font-size: clamp(17px, 1.3vw, 20px);
-  color: color-mix(in oklab, #5a6064, #c3c9d2 var(--dark));
+  color: var(--quiet);
   max-width: 24em;
 }
 
@@ -155,7 +192,7 @@
   position: absolute;
   left: var(--gutter);
   top: 50%;
-  width: min(32vw, 480px);
+  width: clamp(310px, 32vw, 480px);
   opacity: 0;
   pointer-events: none;
   will-change: opacity, transform;
@@ -167,7 +204,7 @@
   bottom: 14px;
   padding: 12px 0;
   font-size: 15px;
-  color: color-mix(in oklab, #5a6064, #c3c9d2 var(--dark));
+  color: var(--quiet);
   background: none;
   border: 0;
   cursor: pointer;
@@ -182,6 +219,66 @@
 .skip:hover {
   color: inherit;
   text-decoration-color: currentColor;
+}
+
+/* The parts of it, in a row: a thin line for each that fills as you go through it, and its name. Press one to go there. */
+.marks {
+  position: absolute;
+  right: var(--gutter);
+  bottom: 12px;
+  width: min(47vw, 620px);
+  opacity: 0;
+  visibility: hidden;
+}
+
+.marks ol {
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+/* At night there are lights on the water behind it. */
+.marks::before {
+  content: "";
+  position: absolute;
+  inset: -34px calc(var(--gutter) * -1) -12px -90px;
+  background: linear-gradient(to bottom, transparent, color-mix(in oklab, var(--ground) 88%, transparent) 44%);
+  mask-image: linear-gradient(to right, transparent, #000 110px);
+  opacity: var(--dark);
+}
+
+.marks button {
+  display: block;
+  width: 100%;
+  padding: 12px 0 13px;
+  text-align: left;
+  font-size: clamp(11.5px, 1.35vw, 14px);
+  line-height: 1.4;
+  color: var(--quiet);
+  transition: color 0.2s;
+}
+
+.marks button:hover,
+.marks button[aria-current] {
+  color: inherit;
+}
+
+.track {
+  display: block;
+  height: 2px;
+  margin-bottom: 9px;
+  overflow: hidden;
+  background: color-mix(in oklab, currentColor 24%, transparent);
+}
+
+.track > span {
+  display: block;
+  height: 100%;
+  background: color-mix(in oklab, #a97c2c, #f3d691 var(--dark));
+  transform: scaleX(0);
+  transform-origin: 0 0;
 }
 
 .finale h2 {
@@ -219,7 +316,7 @@
   gap: 12px;
 }
 
-@media (max-width: 860px), (max-aspect-ratio: 1 / 1) {
+@media (max-width: 860px) and (max-aspect-ratio: 13 / 10), (max-aspect-ratio: 1 / 1) {
   .veil,
   [data-film="light"] .veil {
     display: block;
@@ -229,6 +326,15 @@
     opacity: 0;
     background: linear-gradient(to bottom, transparent, color-mix(in oklab, var(--ground) 94%, transparent) 38%, var(--ground) 60%);
     pointer-events: none;
+  }
+
+  /* These captions have the bottom of the page to themselves, and what is above them ought to stay clear. */
+  [data-film="story"] .veil {
+    height: min(32%, 330px);
+  }
+
+  [data-film="dream"] .veil {
+    height: min(44%, 330px);
   }
 
   .story {
@@ -282,6 +388,39 @@
     bottom: 6px;
   }
 
+  /* Only the lines here, right under the header. */
+  .marks {
+    top: calc(var(--header) - 10px);
+    bottom: auto;
+    left: var(--gutter);
+    width: auto;
+  }
+
+  .marks::before {
+    content: none;
+  }
+
+  .marks ol {
+    gap: 5px;
+  }
+
+  .marks button {
+    padding: 14px 0;
+  }
+
+  .track {
+    margin: 0;
+  }
+
+  .mark {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
   .finale {
     top: auto;
     bottom: max(3svh, 20px);
@@ -305,6 +444,142 @@
 
   .choice {
     margin-top: 18px;
+    gap: 8px;
+  }
+
+  /* While the animations are being compared, there is a bar along the bottom. */
+  :global([data-compare]) .skip {
+    display: none;
+  }
+
+  :global([data-compare]) .finale {
+    bottom: 74px;
+  }
+}
+
+/* Side by side on every phone, which leaves more of the screen for the ring. */
+@media (max-width: 480px) {
+  .choice > * {
+    padding-inline: 20px;
+  }
+}
+
+@media (max-width: 380px) {
+  .choice > * {
+    padding-inline: 16px;
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 350px) {
+  .choice > * {
+    padding-inline: 11px;
+    font-size: 14px;
+  }
+
+  .actions > * {
+    padding-inline: 20px;
+  }
+}
+
+/* A phone on its side, or any window this short: the words stay beside the ring, only smaller. */
+@media (max-height: 560px) and (min-aspect-ratio: 13 / 10) {
+  .cue {
+    display: none;
+  }
+
+  .title {
+    font-size: clamp(44px, min(9.1vw, 21svh), 164px);
+  }
+
+  .below {
+    top: calc(66% + 18px);
+  }
+
+  .lede {
+    font-size: 15px;
+  }
+
+  .step[data-high] {
+    top: 37%;
+  }
+
+  /* There is sky beside these, so they can spread out a little and stay above the bridge. */
+  [data-film="skyline"] .step[data-high] {
+    top: 32%;
+    width: min(35vw, 440px);
+  }
+
+  .step h2 {
+    font-size: 25px;
+  }
+
+  .step p,
+  .said {
+    margin-top: 8px;
+    font-size: 15px;
+    line-height: 1.4;
+  }
+
+  .skip {
+    bottom: 0;
+  }
+
+  .marks {
+    bottom: 0;
+    width: min(50vw, 620px);
+  }
+
+  .marks button {
+    padding: 8px 0 12px;
+  }
+
+  .track {
+    margin-bottom: 5px;
+  }
+
+  .finale {
+    margin-top: calc(var(--header) / 2);
+  }
+
+  .finale h2 {
+    font-size: 27px;
+  }
+
+  /* These are wider than a ring. */
+  :is([data-film="pour"], [data-film="letters"], [data-film="orbit"]) .finale {
+    width: clamp(280px, 44vw, 320px);
+  }
+
+  /* There is more to choose here, so it is wider rather than taller, and the choices speak for themselves. */
+  [data-film="liquid"] .finale {
+    width: min(46vw, 400px);
+  }
+
+  [data-film="liquid"] .said {
+    display: none;
+  }
+
+  :is([data-film="pour"], [data-film="letters"], [data-film="liquid"], [data-film="orbit"]) .choice > * {
+    padding-inline: 12px;
+  }
+
+  .picker {
+    margin-top: 8px;
+  }
+
+  .picker legend {
+    margin-bottom: 2px;
+  }
+
+  .choice {
+    margin-top: 12px;
+    gap: 8px;
+  }
+
+  .choice > * {
+    padding-inline: 16px;
+    font-size: 15px;
   }
 }
 
@@ -384,11 +659,12 @@
 
 .still .cue,
 .still .skip,
+.still .marks,
 .still .veil {
   display: none;
 }
 
-@media (max-width: 860px), (max-aspect-ratio: 1 / 1) {
+@media (max-width: 860px) and (max-aspect-ratio: 13 / 10), (max-aspect-ratio: 1 / 1) {
   .still .stage {
     grid-template-columns: minmax(0, 1fr);
     padding-top: var(--header);
@@ -411,7 +687,20 @@
   }
 }
 
-/* No WebGL at all: show the photograph of the finished ring. */
+/* No WebGL at all: show a photograph of the finished piece. */
 .flat .canvas {
   background: var(--paper) var(--photo) center / contain no-repeat;
+}
+
+/* The pendants have taller ones, so that the chain goes up out of the picture. On a phone some comes off the top and the bottom. */
+.flat:is([data-film="pour"], [data-film="letters"], [data-film="liquid"]) .canvas {
+  container-type: size;
+  background-image: none;
+}
+
+.flat:is([data-film="pour"], [data-film="letters"], [data-film="liquid"]) .canvas::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--photo) center / min(100cqw, 110cqh) auto no-repeat;
 }

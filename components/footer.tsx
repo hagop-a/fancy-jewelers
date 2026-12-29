@@ -26,8 +26,9 @@ export function Footer() {
         <h2 id="footer-about">The shop</h2>
         <Link href="/shop/name-pendant">Name pendants</Link>
         <Link href="/custom">Customize a piece</Link>
-        <Link href="/#bench">Repairs</Link>
-        <Link href="/#story">Our story</Link>
+        <Link href="/repairs">Repairs</Link>
+        <Link href="/story">Our story</Link>
+        <Link href="/visit">Visit</Link>
         <a href={shop.instagram.href}>Instagram</a>
       </nav>
       <address>

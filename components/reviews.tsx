@@ -58,9 +58,9 @@ export function Reviews() {
   };
 
   return (
-    <div className={styles.reviews}>
+    <section className={`wrap ${styles.reviews}`} aria-labelledby="reviews-title">
       <div className={styles.head}>
-        <h3 id="reviews-title">What customers say about Sam</h3>
+        <h2 id="reviews-title">What customers say about Sam</h2>
         <a href={reviewsHref} className="link">
           {shop.google.rating} stars from {shop.google.reviews} Google reviews
         </a>
@@ -108,6 +108,6 @@ export function Reviews() {
           </div>
         ))}
       </div>
-    </div>
+    </section>
   );
 }

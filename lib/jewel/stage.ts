@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { lerp } from "./math";
 import { createEnvironment, studioTilt, type Setup } from "./studio";
 
 export const FOV = 26;
@@ -18,6 +19,11 @@ export class Stage {
   readonly canvas: HTMLCanvasElement;
   width = 1;
   height = 1;
+  /**
+   * Where the last words are below the finished ring instead of beside it, the part of the screen that is clear for the
+   * ring, from 0 at the top to 1 at the bottom. The page measures it.
+   */
+  room: { from: number; to: number } | null = null;
   private readonly lights = new Map<Setup, THREE.WebGLRenderTarget>();
   private readonly observer: ResizeObserver;
   private pixelRatio: number;
@@ -61,14 +67,19 @@ export class Stage {
 
   private readonly onContext = (event: Event) => this.options.onContext?.(event.type === "webglcontextrestored");
 
-  /** Lights the scene for a kind of piece. Each setup is built once, the first time it is needed. */
-  light(setup: Setup) {
+  /** The lights for a kind of piece, for a metal that keeps to them whatever the rest of the scene is lit by. Built the first time they are needed. */
+  studio(setup: Setup) {
     let target = this.lights.get(setup);
     if (!target) {
       target = createEnvironment(this.renderer, setup);
       this.lights.set(setup, target);
     }
-    this.scene.environment = target.texture;
+    return target.texture;
+  }
+
+  /** Lights the scene for a kind of piece. */
+  light(setup: Setup) {
+    this.scene.environment = this.studio(setup);
     this.scene.environmentRotation.set(studioTilt(setup), 0, 0);
   }
 
@@ -106,6 +117,25 @@ export class Stage {
       this.before = 0;
     }
   }
+
+  /**
+   * Slides the picture to the right and up, by shares of the screen, to leave space for the words. As `end` goes from
+   * 0 to 1 it moves into the room above the last ones, made smaller if it has to be. `ring` is how tall the ring is
+   * before that, as a share of the screen.
+   */
+  compose(right: number, up: number, end = 0, ring = 1) {
+    const { width, height, room } = this;
+    let [across, down, size] = [0.5 + right, 0.5 - up, 1];
+    if (room && end > 0) {
+      across = lerp(across, 0.5, end);
+      down = lerp(down, (room.from + room.to) / 2, end);
+      size = lerp(1, Math.min(1, Math.max(0.3, (room.to - room.from) / ring)), end);
+    }
+    this.camera.setViewOffset(width, height, width * (0.5 - across / size), height * (0.5 - down / size), width / size, height / size);
+    this.corner = Math.hypot(Math.max(across, 1 - across) * (width / height), Math.max(down, 1 - down)) / size;
+  }
+  /** How far the furthest corner of the screen is from the middle of the picture, for a picture that is 1 high. */
+  corner = 1;
 
   private draw(pixelRatio: number) {
     this.pixelRatio = pixelRatio;

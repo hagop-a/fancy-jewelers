@@ -101,7 +101,8 @@
   background: linear-gradient(140deg, #fbdccd 12%, #dd9f84 48%, #a9674d 88%);
 }
 
-@media (max-width: 860px) {
+/* Small enough for all six cuts to stay in one row beside the ring. */
+@media (max-width: 1240px) {
   .row {
     gap: 4px;
   }
@@ -113,5 +114,16 @@
 
   .cut svg {
     scale: 0.86;
+  }
+}
+
+@media (max-width: 350px) {
+  .row {
+    gap: 2px;
+  }
+
+  .cut {
+    width: 44px;
+    height: 44px;
   }
 }

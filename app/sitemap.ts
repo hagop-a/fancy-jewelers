@@ -7,5 +7,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const site = siteUrl();
   if (!site) return [];
   const shop = CATALOG_IS_SAMPLE ? [] : ["/shop", ...catalog.map(({ slug }) => `/shop/${slug}`)];
-  return ["/", "/custom", ...shop].map((path) => ({ url: `${site}${path}` }));
+  return ["/", "/custom", "/repairs", "/story", "/visit", ...shop].map((path) => ({ url: `${site}${path}` }));
 }

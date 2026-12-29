@@ -7,7 +7,7 @@ import { Palette, stones } from "@/lib/jewel/parts";
 import { FINISHED, RingModel, type RingState } from "@/lib/jewel/ring";
 import { casts } from "@/lib/jewel/shadow";
 import { blendMetal, metalColor } from "@/lib/jewel/studio";
-import { condense, type Shown } from "./reveal";
+import { condense, swell, type Shown } from "./reveal";
 
 /** Seconds to take one stone out and put another in. */
 const SWAP = 2.6;
@@ -25,8 +25,8 @@ export class SetRing {
   private readonly target = new THREE.Color();
   private readonly withSmall: boolean;
 
-  /** `shown` lets the gold of it appear out of the air. */
-  constructor(options: { samples: Samples; still: boolean; small?: boolean; cut?: Cut; shown?: Shown }) {
+  /** `shown` lets the gold of it appear out of the air. `round` lets the band come out of a wire that is drawn round it. */
+  constructor(options: { samples: Samples; still: boolean; small?: boolean; cut?: Cut; shown?: Shown; round?: Shown }) {
     this.withSmall = options.small ?? true;
     this.still = options.still;
     this.model = new RingModel({ shank: "diamond", samples: options.samples, cut: options.cut });
@@ -34,10 +34,20 @@ export class SetRing {
     this.group.add(this.model.group);
     this.shown = options.shown;
     if (this.shown) for (const metal of this.model.metals) condense(metal, this.shown, new THREE.Vector4(0, 1, 0, 1.3));
+    this.round = options.round;
+    this.band = this.model.parts.band;
+    if (this.round) swell(this.band.material as THREE.MeshStandardMaterial, this.round);
     this.sow();
   }
   private readonly still: boolean;
   private readonly shown?: Shown;
+  private readonly round?: Shown;
+  private readonly band: THREE.Mesh;
+
+  /** The small stones, one for every seat on the model. */
+  get melee() {
+    return this.small;
+  }
 
   /** Puts a small stone at every seat this cut has. */
   private sow() {
@@ -124,6 +134,10 @@ export class SetRing {
     model.gem.visible = fade > 0.002;
     this.palette.pave.uniforms.uArrive.value = now.pave;
     if (this.small) this.small.visible = now.pave > 0;
+    if (this.round) {
+      this.band.visible = this.round.value > 0.001;
+      casts(this.band, this.round.value);
+    }
     if (this.shown) {
       for (const part of model.group.children) {
         if (part === model.gem || part === this.small) continue;

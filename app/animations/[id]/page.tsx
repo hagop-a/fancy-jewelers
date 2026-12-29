@@ -34,9 +34,9 @@ async function Animation({ params }: Pick<Props, "params">) {
   const id = await find(params);
   if (!id) notFound();
   return (
-    <>
+    <div data-compare>
       <Home film={id} />
       <FilmBar id={id} />
-    </>
+    </div>
   );
 }

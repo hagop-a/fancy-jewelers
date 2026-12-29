@@ -2,24 +2,12 @@
 
 import { useId } from "react";
 import { suits, type PieceKind, type Shape } from "@/lib/custom/design";
-import { MOTIF_LABEL, MOTIF_OUTLINE, MOTIFS, type Motif } from "@/lib/custom/motifs";
+import { MOTIF_LABEL, MOTIFS } from "@/lib/custom/motifs";
 import { lettering } from "@/lib/fonts";
 import { GEMSTONE_LABEL, GEMSTONES, type Gemstone } from "@/lib/jewel/gemstones";
 import { Facets } from "../facets";
+import { MotifIcon } from "../motif-icon";
 import styles from "./design-pickers.module.css";
-
-export function MotifIcon({ motif, size = 30 }: { motif: Motif; size?: number }) {
-  const { d, line, back } = MOTIF_OUTLINE[motif];
-  return (
-    <svg viewBox="0 0 100 100" width={size} height={size} aria-hidden="true">
-      {line ? (
-        <path d={d} fill="none" stroke="currentColor" strokeWidth={line} strokeLinejoin="round" />
-      ) : (
-        <path d={d} fill="currentColor" fillRule={back ? "evenodd" : "nonzero"} />
-      )}
-    </svg>
-  );
-}
 
 const LABEL: Record<Shape, string> = {
   ...MOTIF_LABEL,

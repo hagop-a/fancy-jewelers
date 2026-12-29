@@ -11,8 +11,13 @@
 }
 
 .spark,
-.laser {
+.laser,
+.gold {
   stroke: #b98a35;
+}
+
+.laser {
+  opacity: 0;
 }
 
 .sketch {
@@ -20,8 +25,7 @@
   stroke-dasharray: 5 6;
 }
 
-.outline,
-.foot {
+.cut {
   stroke-width: 1.8;
 }
 
@@ -35,109 +39,16 @@
   stroke: none;
 }
 
-.laser {
-  offset-path: path("M96 128 78 58l42 30 22-52 38 44 38-44 22 52 42-30-18 70z");
-  offset-rotate: 0deg;
-  opacity: 0;
-}
-
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .outer,
-    .inner,
-    .outline,
-    .foot {
-      stroke-dasharray: 1;
-    }
-
-    .outer,
-    .inner {
-      animation: close linear both;
-      animation-timeline: --job;
-      animation-range: entry 60% cover 46%;
-    }
-
-    .spark path {
-      transform-origin: 128px 108px;
-      animation: spark linear both;
-      animation-timeline: --job;
-      animation-range: cover 40% cover 58%;
-    }
-
-    .outline {
-      animation: trace linear both;
-      animation-timeline: --job;
-      animation-range: entry 70% cover 54%;
-    }
-
-    .foot {
-      animation: trace linear both;
-      animation-timeline: --job;
-      animation-range: cover 54% cover 60%;
-    }
-
-    .laser {
-      animation: travel linear both, glow linear both;
-      animation-timeline: --job;
-      animation-range: entry 70% cover 54%;
-    }
-
-    .ring {
-      animation: slip cubic-bezier(0.5, 0, 0.6, 1) both;
-      animation-timeline: --job;
-      animation-range: entry 80% cover 50%;
-    }
-  }
-}
-
-@keyframes close {
-  from {
-    stroke-dashoffset: 0.2;
-  }
-}
-
-@keyframes spark {
-  from {
+/* Kept back until it is set to the start, so the finished drawing doesn't flash up first. If that never happens, it shows itself. */
+@media (prefers-reduced-motion: no-preference) {
+  .drawing:not([data-set]) {
     opacity: 0;
-    transform: scale(0.4);
-  }
-  40% {
-    opacity: 1;
+    animation: show 0.4s 2.5s forwards;
   }
 }
 
-@keyframes trace {
-  from {
-    stroke-dashoffset: 1;
-  }
-}
-
-@keyframes travel {
-  from {
-    offset-distance: 0%;
-  }
+@keyframes show {
   to {
-    offset-distance: 100%;
-  }
-}
-
-@keyframes glow {
-  0%,
-  100% {
-    opacity: 0;
-  }
-  4%,
-  96% {
-    opacity: 1;
-  }
-}
-
-@keyframes slip {
-  from {
-    transform: translateY(-92px);
-    opacity: 0;
-  }
-  12% {
     opacity: 1;
   }
 }
